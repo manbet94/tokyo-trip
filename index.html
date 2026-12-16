@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F3F5F6">
+  <title>도쿄 여행</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+  <header class="top">
+    <h1 id="title">도쿄 여행</h1>
+    <p class="dates" id="dates"></p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" data-tab="spot" role="tab">가볼 곳</button>
+    <button class="tab" data-tab="food" role="tab">먹을 곳</button>
+    <button class="tab" data-tab="liked" role="tab">하트 <span class="count" id="likeCount">0</span></button>
+    <button class="tab" data-tab="visited" role="tab">다녀온 곳 <span class="count visit" id="visitCount">0</span></button>
+  </nav>
+
+  <div class="route" id="route"></div>
+
+  <main class="list" id="list"></main>
+
+  <div class="share-bar">
+    <button class="share-btn" id="shareBtn">하트한 곳 보내기</button>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- 다녀온 곳 기록 창 -->
+  <dialog class="sheet" id="visitSheet">
+    <form method="dialog" id="visitForm">
+      <h2 class="sheet-title" id="visitTitle">다녀온 기록</h2>
+      <label class="field">
+        <span>다녀온 날</span>
+        <input type="date" id="visitDate" required>
+      </label>
+      <div class="field">
+        <span>별점</span>
+        <div class="stars" id="visitStars" role="radiogroup" aria-label="별점"></div>
+      </div>
+      <label class="field">
+        <span>한 줄 메모</span>
+        <textarea id="visitMemo" rows="3" maxlength="200" placeholder="예: 줄 40분, 그래도 또 가고 싶음"></textarea>
+      </label>
+      <div class="sheet-actions">
+        <button type="button" class="btn-text danger" id="visitDelete">기록 지우기</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn-text" id="visitCancel">닫기</button>
+        <button type="submit" class="btn-solid">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="places.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+</body>
+</html>

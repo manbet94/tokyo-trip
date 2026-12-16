@@ -1,0 +1,481 @@
+/* 도쿄 지하철 안내판 느낌: 차가운 흰 승강장 벽 + 남색 글씨 + 노선 색 역 번호 */
+:root {
+  --wall: #F3F5F6;     /* 승강장 벽 */
+  --panel: #FFFFFF;    /* 안내판 */
+  --ink: #1C2B4A;      /* 남색 글씨 */
+  --ink-2: #5D6779;    /* 보조 글씨 */
+  --rule: #DCE1E6;     /* 구분선 */
+  --heart: #E5484D;    /* 하트 */
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font-family: "IBM Plex Sans KR", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 96px;
+}
+
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.top, .tabs, .route, .list {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── 제목 ── */
+.top { padding: 28px 20px 12px; }
+.top h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.dates { margin: 2px 0 0; color: var(--ink-2); font-size: 14px; }
+
+/* ── 탭 ── */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  padding: 0 20px;
+  background: var(--wall);
+  border-bottom: 1px solid var(--rule);
+}
+.tab {
+  padding: 12px 0 10px;
+  margin-right: 18px;
+  white-space: nowrap;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--ink-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab.is-active { color: var(--ink); border-bottom-color: var(--ink); }
+.count {
+  margin-left: 2px;
+  color: var(--heart);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 노선 줄 (지역 고르기) ── */
+.route {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 18px 20px 14px;
+  scrollbar-width: none;
+}
+.route::-webkit-scrollbar { display: none; }
+
+.stop {
+  position: relative;
+  flex: none;
+  width: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+/* 역과 역 사이를 잇는 선 */
+.stop::before {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: -2px;
+  right: -2px;
+  height: 4px;
+  background: var(--rule);
+  z-index: 0;
+}
+.stop:first-child::before { left: 50%; }
+.stop:last-child::before { right: 50%; }
+
+.stop-name {
+  font-size: 12px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.stop.is-active .stop-name { color: var(--ink); font-weight: 700; }
+
+/* 역 번호 표지 (도쿄 지하철 모양) */
+.badge {
+  position: relative;
+  z-index: 1;
+  width: 42px;
+  height: 42px;
+  border: 4px solid var(--c, var(--ink));
+  border-radius: 9px;
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--ink);
+}
+.badge b { font-size: 11px; }
+.badge span { font-size: 15px; letter-spacing: -0.02em; }
+.badge.all { font-size: 13px; }
+.stop.is-active .badge {
+  background: var(--c, var(--ink));
+  color: #fff;
+}
+
+.badge.sm {
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+  border-radius: 7px;
+}
+.badge.sm b { font-size: 9px; }
+.badge.sm span { font-size: 12px; }
+
+/* ── 목록 ── */
+.list { padding: 0 20px; }
+
+.group { margin-top: 10px; }
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0 8px;
+}
+.group-title { margin: 0; font-size: 17px; font-weight: 700; }
+.group-station { margin: 0; font-size: 12px; color: var(--ink-2); }
+
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--panel);
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+}
+.items { overflow: hidden; }
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  padding: 16px;
+}
+.item + .item { border-top: 1px solid var(--rule); }
+
+/* 사진 */
+.photo {
+  position: relative;
+  grid-column: 1 / -1;
+  margin: -16px -16px 10px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--c) 18%, var(--panel));
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.photo-credit {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(28, 43, 74, 0.55);
+  color: #fff;
+  font-size: 10px;
+  text-decoration: none;
+}
+/* 사진이 없을 때: 노선 색 바탕 + 일본어 이름 */
+.photo.none {
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  aspect-ratio: 16 / 7;
+}
+.photo.none::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  background: var(--c);
+  opacity: 0.55;
+}
+.photo-jp {
+  position: relative;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+/* 다녀옴 도장 */
+.stamp {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 66px;
+  height: 66px;
+  border: 3px solid var(--heart);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--heart);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+  font-weight: 700;
+  transform: rotate(-12deg);
+}
+.stamp b { font-size: 14px; }
+.stamp span { font-size: 11px; font-variant-numeric: tabular-nums; }
+
+.visit-note {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--wall);
+  font-size: 14px;
+}
+.visit-note .stars-text { color: #E8A317; letter-spacing: 1px; margin-right: 6px; }
+.visit-btn {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.visit-btn.is-done { color: var(--ink-2); }
+
+/* 다녀온 곳 탭: 날짜 묶음 */
+.day-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 14px 0 8px;
+}
+.day-head h2 { margin: 0; font-size: 17px; }
+.day-head p { margin: 0; color: var(--ink-2); font-size: 13px; }
+
+.item-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.item-jp {
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.item-desc {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.item-tip {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--c, var(--rule));
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.item-address {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.item-address span { flex: 1; user-select: all; -webkit-user-select: all; }
+.copy-btn {
+  flex: none;
+  padding: 3px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.item-links {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+}
+.item-links a {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 2px;
+}
+
+.heart {
+  grid-row: 2;
+  grid-column: 2;
+  width: 40px;
+  height: 40px;
+  margin: -8px -8px -8px 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink-2);
+}
+.heart svg { width: 22px; height: 22px; }
+.heart.is-on { color: var(--heart); }
+.heart.is-on svg { animation: pop 0.25s ease-out; }
+@keyframes pop { 50% { transform: scale(1.25); } }
+
+.empty {
+  margin-top: 24px;
+  padding: 40px 16px;
+  border: 1px dashed var(--rule);
+  border-radius: 12px;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+/* ── 아래 보내기 버튼 ── */
+.share-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  background: var(--wall);
+  border-top: 1px solid var(--rule);
+}
+.share-btn {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 88px;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.toast.is-show { opacity: 1; }
+
+.count.visit { color: var(--ink-2); }
+
+/* ── 기록 창 ── */
+.sheet {
+  width: min(520px, calc(100% - 24px));
+  margin: auto auto 12px;
+  padding: 20px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.sheet::backdrop { background: rgba(28, 43, 74, 0.45); }
+.sheet-title { margin: 0 0 14px; font-size: 18px; }
+.field { display: block; margin-bottom: 14px; }
+.field > span { display: block; margin-bottom: 6px; font-size: 13px; color: var(--ink-2); }
+.field input, .field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--wall);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.stars { display: flex; gap: 4px; }
+.star {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--rule);
+  cursor: pointer;
+}
+.star.is-on { color: #E8A317; }
+.sheet-actions { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.spacer { flex: 1; }
+.btn-text {
+  padding: 10px 12px;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-text.danger { color: var(--heart); padding-left: 0; }
+.btn-solid {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart.is-on svg { animation: none; }
+  .toast { transition: none; }
+}
