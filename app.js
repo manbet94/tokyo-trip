@@ -108,6 +108,13 @@ function renderRoute() {
     </button>`
       )
       .join("");
+
+  // 고른 역이 화면 밖에 있으면 가운데로 끌어오기
+  const active = $("route").querySelector(".stop.is-active");
+  if (active && currentArea !== "전체") {
+    const r = $("route");
+    r.scrollLeft = active.offsetLeft - r.clientWidth / 2 + active.offsetWidth / 2;
+  }
 }
 
 function photoHtml(p) {
