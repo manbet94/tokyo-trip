@@ -6,6 +6,11 @@ const VISIT_KEY = "tokyo-trip-visits";
 
 let likes = new Set(readJson(LIKE_KEY, []));
 let visits = readJson(VISIT_KEY, {}); // { 장소id: { date: "2027-03-02", stars: 4, memo: "..." } }
+// 목록에서 지운 장소의 하트·기록은 정리 (숫자에 남지 않게)
+const PLACE_IDS = new Set(PLACES.map((p) => p.id));
+likes = new Set([...likes].filter((id) => PLACE_IDS.has(id)));
+for (const id of Object.keys(visits)) if (!PLACE_IDS.has(id)) delete visits[id];
+
 let currentTab = "spot";
 let currentArea = "전체";
 let editingId = null;
