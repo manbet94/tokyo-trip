@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
   <header class="top">
@@ -23,7 +23,8 @@
     <button class="tab" data-tab="visited" role="tab">다녀온 곳 <span class="count visit" id="visitCount">0</span></button>
   </nav>
 
-  <div class="route" id="route"></div>
+  <div class="regions" id="regions" aria-label="지역 고르기"></div>
+  <div class="route" id="route" aria-label="역 고르기" hidden></div>
 
   <main class="list" id="list"></main>
 
@@ -58,7 +59,7 @@
     </form>
   </dialog>
 
-  <script src="places.js?v=11"></script>
-  <script src="app.js?v=11"></script>
+  <script src="places.js?v=12"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

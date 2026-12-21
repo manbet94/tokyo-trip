@@ -12,12 +12,20 @@ likes = new Set([...likes].filter((id) => PLACE_IDS.has(id)));
 for (const id of Object.keys(visits)) if (!PLACE_IDS.has(id)) delete visits[id];
 
 let currentTab = "spot";
-let currentArea = "전체";
+let currentRegion = "전체"; // 큰 지역
+let currentArea = "전체"; // 그 안의 역
 let editingId = null;
 let editingStars = 0;
 
 const $ = (id) => document.getElementById(id);
 const AREA_ORDER = Object.keys(AREAS);
+const REGION_ORDER = Object.keys(REGIONS);
+const OTHER_REGION = "기타";
+
+// 역 이름 → 큰 지역 이름
+function regionOf(area) {
+  return REGION_ORDER.find((r) => REGIONS[r].includes(area)) || OTHER_REGION;
+}
 
 const HEART_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.5 3.4 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z" fill="currentColor"/></svg>`;
 const HEART_LINE_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.5 3.4 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
@@ -91,35 +99,62 @@ function sortAreas(names) {
   return [...new Set(names)].sort((a, b) => rank(a) - rank(b));
 }
 
+function sortRegions(names) {
+  const rank = (n) => (REGION_ORDER.includes(n) ? REGION_ORDER.indexOf(n) : 999);
+  return [...new Set(names)].sort((a, b) => rank(a) - rank(b));
+}
+
 // ── 그리기 ──
+// 첫 줄: 큰 지역 / 둘째 줄: 고른 지역 안의 역
 function renderRoute() {
-  const areas = sortAreas(placesInTab().map((p) => p.area));
-  if (!areas.includes(currentArea)) currentArea = "전체";
+  const inTab = placesInTab();
+  const regions = sortRegions(inTab.map((p) => regionOf(p.area)));
+  if (!regions.includes(currentRegion)) currentRegion = "전체";
 
-  const allStop = `
-    <button class="stop ${currentArea === "전체" ? "is-active" : ""}" data-area="전체">
-      <span class="badge all">전체</span>
-      <span class="stop-name">모두 보기</span>
-    </button>`;
+  const countIn = (r) => inTab.filter((p) => regionOf(p.area) === r).length;
+  $("regions").innerHTML = [
+    `<button class="region ${currentRegion === "전체" ? "is-active" : ""}" data-region="전체">전체 <span>${inTab.length}</span></button>`,
+    ...regions.map(
+      (r) =>
+        `<button class="region ${r === currentRegion ? "is-active" : ""}" data-region="${escapeHtml(r)}">${escapeHtml(r)} <span>${countIn(r)}</span></button>`
+    ),
+  ].join("");
 
-  $("route").innerHTML =
-    allStop +
-    areas
-      .map(
-        (a) => `
-    <button class="stop ${a === currentArea ? "is-active" : ""}" data-area="${escapeHtml(a)}" style="--c:${areaInfo(a).color}">
-      ${badge(a)}
-      <span class="stop-name">${escapeHtml(a)}</span>
-    </button>`
-      )
-      .join("");
-
-  // 고른 역이 화면 밖에 있으면 가운데로 끌어오기
-  const active = $("route").querySelector(".stop.is-active");
-  if (active && currentArea !== "전체") {
-    const r = $("route");
-    r.scrollLeft = active.offsetLeft - r.clientWidth / 2 + active.offsetWidth / 2;
+  // 지역을 고르기 전에는 역 줄을 숨겨요 (역이 너무 많아서)
+  const route = $("route");
+  if (currentRegion === "전체") {
+    currentArea = "전체";
+    route.hidden = true;
+    route.innerHTML = "";
+  } else {
+    const areas = sortAreas(inTab.filter((p) => regionOf(p.area) === currentRegion).map((p) => p.area));
+    if (!areas.includes(currentArea)) currentArea = "전체";
+    route.hidden = false;
+    route.innerHTML =
+      `<button class="stop ${currentArea === "전체" ? "is-active" : ""}" data-area="전체">
+        <span class="badge all">전체</span>
+        <span class="stop-name">모두 보기</span>
+      </button>` +
+      areas
+        .map(
+          (a) => `
+      <button class="stop ${a === currentArea ? "is-active" : ""}" data-area="${escapeHtml(a)}" style="--c:${areaInfo(a).color}">
+        ${badge(a)}
+        <span class="stop-name">${escapeHtml(a)}</span>
+      </button>`
+        )
+        .join("");
   }
+
+  // 고른 지역·역이 화면 밖에 있으면 가운데로 끌어오기
+  centerActive($("regions"), ".region.is-active", currentRegion !== "전체");
+  centerActive(route, ".stop.is-active", currentArea !== "전체");
+}
+
+function centerActive(row, selector, should) {
+  const active = row.querySelector(selector);
+  if (active && should) row.scrollLeft = active.offsetLeft - row.clientWidth / 2 + active.offsetWidth / 2;
+  else if (!should) row.scrollLeft = 0;
 }
 
 function photoHtml(p) {
@@ -158,7 +193,11 @@ function itemHtml(p) {
 }
 
 function renderList() {
-  const items = placesInTab().filter((p) => currentArea === "전체" || p.area === currentArea);
+  const items = placesInTab().filter(
+    (p) =>
+      (currentRegion === "전체" || regionOf(p.area) === currentRegion) &&
+      (currentArea === "전체" || p.area === currentArea)
+  );
 
   if (items.length === 0) {
     const msg = {
@@ -185,11 +224,10 @@ function renderList() {
     return;
   }
 
-  // 나머지: 지역(역)별로 묶기
-  $("list").innerHTML = sortAreas(items.map((p) => p.area))
-    .map((area) => {
-      const group = items.filter((p) => p.area === area);
-      return `
+  // 나머지: 큰 지역 → 역 순서로 묶기
+  const stationGroup = (area) => {
+    const group = items.filter((p) => p.area === area);
+    return `
       <section class="group">
         <div class="group-head">
           ${badge(area, "sm")}
@@ -200,6 +238,16 @@ function renderList() {
         </div>
         <ul class="items">${group.map(itemHtml).join("")}</ul>
       </section>`;
+  };
+
+  $("list").innerHTML = sortRegions(items.map((p) => regionOf(p.area)))
+    .map((region) => {
+      const inRegion = items.filter((p) => regionOf(p.area) === region);
+      return `
+      <div class="region-block">
+        <h2 class="region-title">${escapeHtml(region)}<span>${inRegion.length}곳</span></h2>
+        ${sortAreas(inRegion.map((p) => p.area)).map(stationGroup).join("")}
+      </div>`;
     })
     .join("");
 }
@@ -274,7 +322,7 @@ function buildLikesText() {
   const picked = PLACES.filter((p) => likes.has(p.id));
   const spots = picked.filter((p) => p.type === "spot");
   const foods = picked.filter((p) => p.type === "food");
-  const line = (p) => `- ${p.name} (${p.area})`;
+  const line = (p) => `- ${p.name} (${regionOf(p.area)} · ${p.area})`;
 
   let text = `${TRIP.title}, 내가 하트한 곳\n`;
   if (spots.length) text += `\n[가볼 곳]\n${spots.map(line).join("\n")}\n`;
@@ -332,8 +380,17 @@ document.querySelector(".tabs").addEventListener("click", (e) => {
   const btn = e.target.closest(".tab");
   if (!btn) return;
   currentTab = btn.dataset.tab;
+  currentRegion = "전체";
   currentArea = "전체";
   document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("is-active", t === btn));
+  render();
+});
+
+$("regions").addEventListener("click", (e) => {
+  const btn = e.target.closest(".region");
+  if (!btn) return;
+  currentRegion = btn.dataset.region;
+  currentArea = "전체";
   render();
 });
 

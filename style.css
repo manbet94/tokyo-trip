@@ -70,7 +70,41 @@ button { font: inherit; color: inherit; }
   font-variant-numeric: tabular-nums;
 }
 
-/* ── 노선 줄 (지역 고르기) ── */
+/* ── 큰 지역 줄 (안내판의 방면 표시 느낌) ── */
+.regions {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 14px 20px 2px;
+  scrollbar-width: none;
+}
+.regions::-webkit-scrollbar { display: none; }
+
+.region {
+  flex: none;
+  padding: 7px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.region span {
+  margin-left: 2px;
+  color: var(--ink-2);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.region.is-active { background: var(--ink); color: #fff; }
+.region.is-active span { color: #C9D1DC; }
+
+/* ── 노선 줄 (고른 지역 안의 역) ── */
+.route[hidden] { display: none; }
 .route {
   position: relative;
   display: flex;
@@ -151,6 +185,20 @@ button { font: inherit; color: inherit; }
 
 /* ── 목록 ── */
 .list { padding: 0 20px; }
+
+.region-block { padding-top: 14px; }
+.region-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 0;
+  border-bottom: 3px solid var(--ink);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.region-title span { font-size: 13px; font-weight: 400; color: var(--ink-2); }
 
 .group { margin-top: 10px; }
 .group-head {
