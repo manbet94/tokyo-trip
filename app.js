@@ -12,6 +12,7 @@ likes = new Set([...likes].filter((id) => PLACE_IDS.has(id)));
 for (const id of Object.keys(visits)) if (!PLACE_IDS.has(id)) delete visits[id];
 
 let currentTab = "spot";
+let currentCat = "전체"; // 분류 (음식점·카페 등)
 let currentRegion = "전체"; // 큰 지역
 let currentArea = "전체"; // 그 안의 역
 let editingId = null;
@@ -90,6 +91,33 @@ function placesInTab() {
   return PLACES.filter((p) => p.type === currentTab);
 }
 
+// 탭 + 분류까지 고른 목록 (지역 줄과 목록이 같이 써요)
+function placesShown() {
+  return placesInTab().filter((p) => currentCat === "전체" || p.cat === currentCat);
+}
+
+// 분류 버튼 줄: 가볼 곳·먹을 곳 탭에서만 보여요
+function renderCats() {
+  const row = $("cats");
+  const cats = CATEGORIES[currentTab];
+  if (!cats) {
+    currentCat = "전체";
+    row.hidden = true;
+    row.innerHTML = "";
+    return;
+  }
+  const inTab = placesInTab();
+  const used = cats.filter((c) => inTab.some((p) => p.cat === c));
+  if (!used.includes(currentCat)) currentCat = "전체";
+  row.hidden = false;
+  row.innerHTML = ["전체", ...used]
+    .map(
+      (c) =>
+        `<button class="cat ${c === currentCat ? "is-active" : ""}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+    )
+    .join("");
+}
+
 function mapUrl(p) {
   return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.map || p.name);
 }
@@ -107,7 +135,7 @@ function sortRegions(names) {
 // ── 그리기 ──
 // 첫 줄: 큰 지역 / 둘째 줄: 고른 지역 안의 역
 function renderRoute() {
-  const inTab = placesInTab();
+  const inTab = placesShown();
   const regions = sortRegions(inTab.map((p) => regionOf(p.area)));
   if (!regions.includes(currentRegion)) currentRegion = "전체";
 
@@ -157,6 +185,10 @@ function centerActive(row, selector, should) {
   else if (!should) row.scrollLeft = 0;
 }
 
+function catTag(p) {
+  return p.cat ? `<span class="cat-tag">${escapeHtml(p.cat)}</span>` : "";
+}
+
 function photoHtml(p) {
   const v = visits[p.id];
   const stamp = v ? `<div class="stamp"><b>다녀옴</b><span>${prettyDate(v.date, false)}</span></div>` : "";
@@ -164,9 +196,9 @@ function photoHtml(p) {
     const credit = p.credit
       ? `<a class="photo-credit" href="${escapeHtml(p.creditUrl || "#")}" target="_blank" rel="noopener">사진: ${escapeHtml(p.credit)}</a>`
       : "";
-    return `<div class="photo"><img src="${escapeHtml(p.photo)}"${p.photoPos ? ` style="object-position:${escapeHtml(p.photoPos)}"` : ""} alt="${escapeHtml(p.name)} 사진" loading="lazy">${credit}${stamp}</div>`;
+    return `<div class="photo"><img src="${escapeHtml(p.photo)}"${p.photoPos ? ` style="object-position:${escapeHtml(p.photoPos)}"` : ""} alt="${escapeHtml(p.name)} 사진" loading="lazy">${credit}${catTag(p)}${stamp}</div>`;
   }
-  return `<div class="photo none"><span class="photo-jp">${escapeHtml(p.jp || p.name)}</span>${stamp}</div>`;
+  return `<div class="photo none"><span class="photo-jp">${escapeHtml(p.jp || p.name)}</span>${catTag(p)}${stamp}</div>`;
 }
 
 function itemHtml(p) {
@@ -193,7 +225,7 @@ function itemHtml(p) {
 }
 
 function renderList() {
-  const items = placesInTab().filter(
+  const items = placesShown().filter(
     (p) =>
       (currentRegion === "전체" || regionOf(p.area) === currentRegion) &&
       (currentArea === "전체" || p.area === currentArea)
@@ -203,7 +235,7 @@ function renderList() {
     const msg = {
       liked: "가볼 곳이나 먹을 곳에서 하트를 누르면 여기에 모여요.",
       visited: "다녀온 곳에서 \"다녀왔어요\"를 누르면 날짜별로 여기에 모여요.",
-    }[currentTab] || "이 지역에 등록된 곳이 없어요.";
+    }[currentTab] || "이 분류·지역에 등록된 곳이 없어요.";
     $("list").innerHTML = `<p class="empty">${msg}</p>`;
     return;
   }
@@ -253,6 +285,7 @@ function renderList() {
 }
 
 function render() {
+  renderCats();
   renderRoute();
   renderList();
   updateShareButton();
@@ -322,7 +355,7 @@ function buildLikesText() {
   const picked = PLACES.filter((p) => likes.has(p.id));
   const spots = picked.filter((p) => p.type === "spot");
   const foods = picked.filter((p) => p.type === "food");
-  const line = (p) => `- ${p.name} (${regionOf(p.area)} · ${p.area})`;
+  const line = (p) => `- ${p.name} [${p.cat}] (${regionOf(p.area)} · ${p.area})`;
 
   let text = `${TRIP.title}, 내가 하트한 곳\n`;
   if (spots.length) text += `\n[가볼 곳]\n${spots.map(line).join("\n")}\n`;
@@ -380,9 +413,17 @@ document.querySelector(".tabs").addEventListener("click", (e) => {
   const btn = e.target.closest(".tab");
   if (!btn) return;
   currentTab = btn.dataset.tab;
+  currentCat = "전체";
   currentRegion = "전체";
   currentArea = "전체";
   document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("is-active", t === btn));
+  render();
+});
+
+$("cats").addEventListener("click", (e) => {
+  const btn = e.target.closest(".cat");
+  if (!btn) return;
+  currentCat = btn.dataset.cat;
   render();
 });
 
@@ -426,6 +467,16 @@ $("list").addEventListener("click", (e) => {
 });
 
 $("shareBtn").addEventListener("click", share);
+
+// 맨 위로 버튼: 조금 내려가면 나타나요
+const toTop = $("toTop");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+window.addEventListener(
+  "scroll",
+  () => toTop.classList.toggle("is-show", window.scrollY > 600),
+  { passive: true }
+);
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
 
 // ── 처음 화면 ──
 $("title").textContent = TRIP.title;

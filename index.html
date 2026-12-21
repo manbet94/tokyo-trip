@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
   <header class="top">
@@ -23,13 +23,20 @@
     <button class="tab" data-tab="visited" role="tab">다녀온 곳 <span class="count visit" id="visitCount">0</span></button>
   </nav>
 
+  <div class="cats" id="cats" aria-label="분류 고르기" hidden></div>
   <div class="regions" id="regions" aria-label="지역 고르기"></div>
   <div class="route" id="route" aria-label="역 고르기" hidden></div>
 
   <main class="list" id="list"></main>
 
   <div class="share-bar">
-    <button class="share-btn" id="shareBtn">하트한 곳 보내기</button>
+    <div class="share-inner">
+      <button class="share-btn" id="shareBtn">하트한 곳 보내기</button>
+      <button class="to-top" id="toTop" aria-label="맨 위로">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>맨 위로</span>
+      </button>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status"></div>
@@ -59,7 +66,7 @@
     </form>
   </dialog>
 
-  <script src="places.js?v=12"></script>
-  <script src="app.js?v=12"></script>
+  <script src="places.js?v=13"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

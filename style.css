@@ -70,6 +70,32 @@ button { font: inherit; color: inherit; }
   font-variant-numeric: tabular-nums;
 }
 
+/* ── 분류 줄 (음식점·카페·술집 / 신사·미술관 …) ── */
+.cats[hidden] { display: none; }
+.cats {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 12px 20px 0;
+  scrollbar-width: none;
+}
+.cats::-webkit-scrollbar { display: none; }
+.cat {
+  flex: none;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #E4E8EC;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cat.is-active { background: var(--ink); color: #fff; }
+
 /* ── 큰 지역 줄 (안내판의 방면 표시 느낌) ── */
 .regions {
   max-width: 560px;
@@ -527,3 +553,42 @@ button { font: inherit; color: inherit; }
   .heart.is-on svg { animation: none; }
   .toast { transition: none; }
 }
+
+/* 카드 사진 오른쪽 위 분류 이름 */
+.cat-tag {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* 맨 위로 버튼 (아래 보내기 버튼 오른쪽에 붙어요. 조금 내려가야 나타나요) */
+.share-inner {
+  display: flex;
+  gap: 8px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.share-inner .share-btn { flex: 1; max-width: none; margin: 0; }
+.to-top {
+  flex: none;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  line-height: 1;
+  cursor: pointer;
+}
+.to-top svg { width: 18px; height: 18px; }
+.to-top span { margin-top: 2px; font-size: 10px; font-weight: 700; }
+.to-top.is-show { display: flex; }
