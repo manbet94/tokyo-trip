@@ -269,6 +269,20 @@ function photoHtml(p) {
   return `<div class="photo none"><span class="photo-jp">${escapeHtml(p.jp || p.name)}</span>${catTag(p)}${stamp}</div>`;
 }
 
+// 어디서 본 곳인지 작은 글씨로 (인스타 / 타베로그 / 둘 다)
+function sourceHtml(p) {
+  const from = p.from || "insta";
+  if (from === "none") return "";
+  const parts = [];
+  if (from === "insta" || from === "both") parts.push("인스타");
+  if (from === "tabelog" || from === "both") {
+    parts.push(p.tabelog
+      ? `<a href="${escapeHtml(p.tabelog)}" target="_blank" rel="noopener">타베로그↗</a>`
+      : "타베로그");
+  }
+  return `<span class="item-src">${parts.join("·")}</span>`;
+}
+
 function itemHtml(p) {
   const on = likes.has(p.id);
   const v = visits[p.id];
@@ -288,6 +302,7 @@ function itemHtml(p) {
       <div class="item-links">
         <a href="${mapUrl(p)}" target="_blank" rel="noopener">지도에서 보기</a>
         <a href="${photoSearchUrl(p)}" target="_blank" rel="noopener">사진 보기</a>
+        ${sourceHtml(p)}
         ${p.insta ? `<a href="${escapeHtml(p.insta)}" target="_blank" rel="noopener">${p.instaName ? `인스타 ${escapeHtml(p.instaName)}` : "인스타 게시물"}</a>` : ""}
         <button class="visit-btn ${v ? "is-done" : ""}" data-visit="${p.id}">${v ? "기록 고치기" : "다녀왔어요"}</button>
       </div>
