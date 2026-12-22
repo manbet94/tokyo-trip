@@ -122,6 +122,11 @@ function mapUrl(p) {
   return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.map || p.name);
 }
 
+// 구글 이미지 검색: 손님들이 올린 실제 사진을 볼 수 있어요 (사진을 가져오지 않고 길만 안내)
+function photoSearchUrl(p) {
+  return "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(p.map || p.jp || p.name);
+}
+
 function sortAreas(names) {
   const rank = (n) => (AREA_ORDER.includes(n) ? AREA_ORDER.indexOf(n) : 999);
   return [...new Set(names)].sort((a, b) => rank(a) - rank(b));
@@ -198,6 +203,10 @@ function photoHtml(p) {
       : "";
     return `<div class="photo"><img src="${escapeHtml(p.photo)}"${p.photoPos ? ` style="object-position:${escapeHtml(p.photoPos)}"` : ""} alt="${escapeHtml(p.name)} 사진" loading="lazy">${credit}${catTag(p)}${stamp}</div>`;
   }
+  const icon = p.dish && typeof DISH_ICON !== "undefined" ? DISH_ICON[p.dish] : "";
+  if (icon) {
+    return `<div class="photo none has-dish"><span class="dish-icon" aria-hidden="true">${icon}</span><span class="dish-text"><b class="dish-name">${escapeHtml(p.dish)}</b>${p.jp ? `<span class="dish-jp">${escapeHtml(p.jp)}</span>` : ""}</span>${catTag(p)}${stamp}</div>`;
+  }
   return `<div class="photo none"><span class="photo-jp">${escapeHtml(p.jp || p.name)}</span>${catTag(p)}${stamp}</div>`;
 }
 
@@ -218,6 +227,7 @@ function itemHtml(p) {
       ${note}
       <div class="item-links">
         <a href="${mapUrl(p)}" target="_blank" rel="noopener">지도에서 보기</a>
+        <a href="${photoSearchUrl(p)}" target="_blank" rel="noopener">사진 보기</a>
         ${p.insta ? `<a href="${escapeHtml(p.insta)}" target="_blank" rel="noopener">${p.instaName ? `인스타 ${escapeHtml(p.instaName)}` : "인스타 게시물"}</a>` : ""}
         <button class="visit-btn ${v ? "is-done" : ""}" data-visit="${p.id}">${v ? "기록 고치기" : "다녀왔어요"}</button>
       </div>
