@@ -15,6 +15,10 @@ let currentTab = "spot";
 let currentCat = "전체"; // 분류 (음식점·카페 등)
 let currentRegion = "전체"; // 큰 지역
 let currentArea = "전체"; // 그 안의 역
+const NEAR = "__near"; // 지역 줄의 "가까운 순" 버튼
+// 가까운 순 버튼의 지도 핀 그림
+const PIN_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6-6.5-11.5a6.5 6.5 0 1 1 13 0c0 5.5-6.5 11.5-6.5 11.5z"/><circle cx="12" cy="10" r="2.3"/></svg>`;
+let myPos = null; // 내 위치 [위도, 경도]. 휴대폰 안에만 두고 어디에도 보내지 않아요
 let editingId = null;
 let editingStars = 0;
 
@@ -137,15 +141,70 @@ function sortRegions(names) {
   return [...new Set(names)].sort((a, b) => rank(a) - rank(b));
 }
 
+// ── 내 위치에서 거리 ──
+// 장소 좌표: 장소에 ll 이 있으면 그것, 없으면 COORDS 표, 그것도 없으면 역 좌표
+function placeLL(p) {
+  if (p.ll) return p.ll;
+  if (typeof COORDS !== "undefined" && COORDS[p.id]) return COORDS[p.id];
+  if (typeof STATION_LL !== "undefined" && STATION_LL[p.area]) return STATION_LL[p.area];
+  return null;
+}
+// 두 지점 사이 직선거리 (km)
+function distKm(a, b) {
+  const t = Math.PI / 180;
+  const dLat = (b[0] - a[0]) * t;
+  const dLng = (b[1] - a[1]) * t;
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * t) * Math.cos(b[0] * t) * Math.sin(dLng / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(x));
+}
+// 정확한 좌표가 없어 역 좌표로 대신 잰 곳
+function byStation(p) {
+  return !p.ll && !(typeof COORDS !== "undefined" && COORDS[p.id]);
+}
+function distOf(p) {
+  const ll = placeLL(p);
+  return myPos && ll ? distKm(myPos, ll) : Infinity;
+}
+function prettyDist(km) {
+  if (!isFinite(km)) return "";
+  if (km < 1) return `${Math.max(50, Math.round((km * 1000) / 50) * 50)}m`;
+  if (km < 10) return `${km.toFixed(1)}km`;
+  return `${Math.round(km).toLocaleString()}km`;
+}
+function findMe() {
+  if (!navigator.geolocation) {
+    toast("이 브라우저는 위치를 쓸 수 없어요");
+    return;
+  }
+  toast("내 위치를 찾는 중…");
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      myPos = [pos.coords.latitude, pos.coords.longitude];
+      currentRegion = NEAR;
+      currentArea = "전체";
+      render();
+      window.scrollTo({ top: 0 });
+    },
+    (err) => {
+      toast(err.code === 1 ? "위치 사용을 허용해야 가까운 순으로 볼 수 있어요" : "위치를 찾지 못했어요. 잠시 뒤 다시 눌러 주세요");
+    },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
+  );
+}
+
 // ── 그리기 ──
 // 첫 줄: 큰 지역 / 둘째 줄: 고른 지역 안의 역
 function renderRoute() {
   const inTab = placesShown();
   const regions = sortRegions(inTab.map((p) => regionOf(p.area)));
-  if (!regions.includes(currentRegion)) currentRegion = "전체";
+  const canNear = currentTab !== "visited";
+  if (!regions.includes(currentRegion) && !(currentRegion === NEAR && canNear)) currentRegion = "전체";
 
   const countIn = (r) => inTab.filter((p) => regionOf(p.area) === r).length;
   $("regions").innerHTML = [
+    canNear
+      ? `<button class="region region-near ${currentRegion === NEAR ? "is-active" : ""}" data-region="${NEAR}" aria-label="내 위치에서 가까운 순으로 보기">${PIN_SVG}가까운 순</button>`
+      : "",
     `<button class="region ${currentRegion === "전체" ? "is-active" : ""}" data-region="전체">전체 <span>${inTab.length}</span></button>`,
     ...regions.map(
       (r) =>
@@ -155,7 +214,7 @@ function renderRoute() {
 
   // 지역을 고르기 전에는 역 줄을 숨겨요 (역이 너무 많아서)
   const route = $("route");
-  if (currentRegion === "전체") {
+  if (currentRegion === "전체" || currentRegion === NEAR) {
     currentArea = "전체";
     route.hidden = true;
     route.innerHTML = "";
@@ -180,7 +239,7 @@ function renderRoute() {
   }
 
   // 고른 지역·역이 화면 밖에 있으면 가운데로 끌어오기
-  centerActive($("regions"), ".region.is-active", currentRegion !== "전체");
+  centerActive($("regions"), ".region.is-active", currentRegion !== "전체" && currentRegion !== NEAR);
   centerActive(route, ".stop.is-active", currentArea !== "전체");
 }
 
@@ -221,6 +280,7 @@ function itemHtml(p) {
       ${photoHtml(p)}
       <h3 class="item-name">${escapeHtml(p.name)}<span class="item-jp">${escapeHtml(p.jp || "")}</span></h3>
       <button class="heart ${on ? "is-on" : ""}" data-like="${p.id}" aria-pressed="${on}" aria-label="${escapeHtml(p.name)} 하트">${on ? HEART_SVG : HEART_LINE_SVG}</button>
+      ${currentRegion === NEAR && myPos ? `<p class="item-dist"><b>${prettyDist(distOf(p))}</b> ${byStation(p) ? "역 기준 거리" : "직선거리"} · ${escapeHtml(p.area)}</p>` : ""}
       <p class="item-desc">${escapeHtml(p.desc)}</p>
       ${p.tip ? `<p class="item-tip">${escapeHtml(p.tip)}</p>` : ""}
       ${p.address ? `<p class="item-address"><span>${escapeHtml(p.address)}</span><button class="copy-btn" data-copy="${escapeHtml(p.address)}">주소 복사</button></p>` : ""}
@@ -237,7 +297,7 @@ function itemHtml(p) {
 function renderList() {
   const items = placesShown().filter(
     (p) =>
-      (currentRegion === "전체" || regionOf(p.area) === currentRegion) &&
+      (currentRegion === "전체" || currentRegion === NEAR || regionOf(p.area) === currentRegion) &&
       (currentArea === "전체" || p.area === currentArea)
   );
 
@@ -263,6 +323,19 @@ function renderList() {
         </section>`;
       })
       .join("");
+    return;
+  }
+
+  // 가까운 순: 묶지 않고 거리 순서대로 한 줄
+  if (currentRegion === NEAR && myPos) {
+    const sorted = [...items].sort((a, b) => distOf(a) - distOf(b));
+    const far = distOf(sorted[0]) > 100;
+    $("list").innerHTML = `
+      <div class="region-block">
+        <h2 class="region-title">내 위치에서 가까운 순<span>${sorted.length}곳</span></h2>
+        ${far ? `<p class="near-note">지금 도쿄에서 멀리 있어서 거리가 크게 나와요. 도쿄에 가면 제대로 쓸 수 있어요.</p>` : ""}
+        <ul class="items items-near">${sorted.map(itemHtml).join("")}</ul>
+      </div>`;
     return;
   }
 
@@ -440,6 +513,10 @@ $("cats").addEventListener("click", (e) => {
 $("regions").addEventListener("click", (e) => {
   const btn = e.target.closest(".region");
   if (!btn) return;
+  if (btn.dataset.region === NEAR) {
+    findMe(); // 누를 때마다 위치를 새로 찾아요
+    return;
+  }
   currentRegion = btn.dataset.region;
   currentArea = "전체";
   render();
