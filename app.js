@@ -15,6 +15,7 @@ let currentTab = "spot";
 let currentCat = "전체"; // 분류 (음식점·카페 등)
 let currentRegion = "전체"; // 큰 지역
 let currentArea = "전체"; // 그 안의 역
+let query = ""; // 검색어
 const NEAR = "__near"; // 지역 줄의 "가까운 순" 버튼
 // 가까운 순 버튼의 지도 핀 그림
 const PIN_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6-6.5-11.5a6.5 6.5 0 1 1 13 0c0 5.5-6.5 11.5-6.5 11.5z"/><circle cx="12" cy="10" r="2.3"/></svg>`;
@@ -95,9 +96,36 @@ function placesInTab() {
   return PLACES.filter((p) => p.type === currentTab);
 }
 
-// 탭 + 분류까지 고른 목록 (지역 줄과 목록이 같이 써요)
+// 검색: 띄어쓰기·대소문자를 무시하고, 가타카나는 히라가나로 바꿔서 비교해요
+function normalize(text) {
+  return String(text || "")
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60))
+    .replace(/[\s·・()（）\-]/g, "");
+}
+
+// 장소 하나에서 찾을 글자들 (이름, 일본어, 역 이름, 음식, 분류, 설명, 주소, 출처)
+const searchText = new Map();
+function searchTextOf(p) {
+  if (!searchText.has(p.id)) {
+    const from = p.from || "insta";
+    const src = { both: "인스타 타베로그 tabelog", tabelog: "타베로그 tabelog", insta: "인스타" }[from] || "";
+    const parts = [p.name, p.jp, p.area, p.dish, p.cat, p.desc, p.tip, p.address, p.map, src];
+    searchText.set(p.id, normalize(parts.join(" ")));
+  }
+  return searchText.get(p.id);
+}
+
+// 검색어를 띄어 쓰면 모든 낱말이 들어 있는 곳만 보여요 (예: "긴자 돈카츠")
+function matchesQuery(p) {
+  const words = query.trim().split(/\s+/).map(normalize).filter(Boolean);
+  return words.every((w) => searchTextOf(p).includes(w));
+}
+
+// 탭 + 분류 + 검색어까지 고른 목록 (지역 줄과 목록이 같이 써요)
 function placesShown() {
-  return placesInTab().filter((p) => currentCat === "전체" || p.cat === currentCat);
+  return placesInTab().filter((p) => (currentCat === "전체" || p.cat === currentCat) && matchesQuery(p));
 }
 
 // 분류 버튼 줄: 가볼 곳·먹을 곳 탭에서만 보여요
@@ -321,6 +349,10 @@ function renderList() {
       liked: "가볼 곳이나 먹을 곳에서 하트를 누르면 여기에 모여요.",
       visited: "다녀온 곳에서 \"다녀왔어요\"를 누르면 날짜별로 여기에 모여요.",
     }[currentTab] || "이 분류·지역에 등록된 곳이 없어요.";
+    if (query.trim()) {
+      $("list").innerHTML = `<p class="empty">'${escapeHtml(query.trim())}'에 맞는 곳이 없어요.<br>다른 말로 찾거나, 분류를 '전체'로 바꿔 보세요.</p>`;
+      return;
+    }
     $("list").innerHTML = `<p class="empty">${msg}</p>`;
     return;
   }
@@ -382,10 +414,19 @@ function renderList() {
     .join("");
 }
 
+// 검색 결과 개수 줄
+function renderSearchCount() {
+  const on = query.trim() !== "";
+  $("searchClear").hidden = query === "";
+  $("searchCount").hidden = !on;
+  if (on) $("searchCount").textContent = `검색 결과 ${placesShown().length}곳`;
+}
+
 function render() {
   renderCats();
   renderRoute();
   renderList();
+  renderSearchCount();
   updateShareButton();
 }
 
@@ -516,6 +557,26 @@ document.querySelector(".tabs").addEventListener("click", (e) => {
   currentArea = "전체";
   document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("is-active", t === btn));
   render();
+});
+
+// 검색칸: 글자를 칠 때마다 바로 걸러요. 새로 찾기 시작하면 지역은 "전체"로
+$("searchInput").addEventListener("input", (e) => {
+  const was = query.trim();
+  query = e.target.value;
+  if (!was && query.trim() && currentRegion !== NEAR) {
+    currentRegion = "전체";
+    currentArea = "전체";
+  }
+  render();
+});
+$("searchInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") e.target.blur(); // 휴대폰 자판 내리기
+});
+$("searchClear").addEventListener("click", () => {
+  query = "";
+  $("searchInput").value = "";
+  render();
+  $("searchInput").focus();
 });
 
 $("cats").addEventListener("click", (e) => {

@@ -681,3 +681,68 @@ button { font: inherit; color: inherit; }
 .to-top svg { width: 18px; height: 18px; }
 .to-top span { margin-top: 2px; font-size: 10px; font-weight: 700; }
 .to-top.is-show { display: flex; }
+
+/* ── 검색칸 ── */
+.search {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 12px 20px 0;
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 6px 0 12px;
+  background: var(--panel);
+  border: 2px solid var(--rule);
+  border-radius: 12px;
+  color: var(--ink-2);
+}
+.search-box:focus-within { border-color: var(--ink); color: var(--ink); }
+.search-box svg { width: 20px; height: 20px; flex: none; }
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px; /* 16px 이상이어야 아이폰이 화면을 확대하지 않아요 */
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search-box input::placeholder { color: var(--ink-2); opacity: 0.8; }
+.search-box input::-webkit-search-cancel-button { display: none; }
+.search-clear {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--wall);
+  color: var(--ink-2);
+  font-size: 14px;
+  cursor: pointer;
+}
+.search-clear[hidden], .search-count[hidden] { display: none; }
+.search-count {
+  margin: 8px 2px 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ── 맨 아래 안내 ── */
+.notice {
+  max-width: 560px;
+  margin: 32px auto 0;
+  padding: 16px 20px 8px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.notice p { margin: 0 0 6px; }

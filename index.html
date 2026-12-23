@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
   <header class="top">
@@ -23,11 +23,26 @@
     <button class="tab" data-tab="visited" role="tab">다녀온 곳 <span class="count visit" id="visitCount">0</span></button>
   </nav>
 
+  <div class="search" role="search">
+    <label class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <input type="search" id="searchInput" placeholder="가게·음식·지역 찾기 (예: 라멘, 긴자)" autocomplete="off" enterkeyhint="search" aria-label="가게·음식·지역 찾기">
+      <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden>✕</button>
+    </label>
+    <p class="search-count" id="searchCount" role="status" hidden></p>
+  </div>
+
   <div class="cats" id="cats" aria-label="분류 고르기" hidden></div>
   <div class="regions" id="regions" aria-label="지역 고르기"></div>
   <div class="route" id="route" aria-label="역 고르기" hidden></div>
 
   <main class="list" id="list"></main>
+
+  <footer class="notice">
+    <p>영업시간·가격·휴무일은 바뀔 수 있어요. 가기 전에 지도나 타베로그로 한 번 더 확인해 주세요.</p>
+    <p>장소 사진은 위키미디어 공용의 자유 이용 사진이에요. 사진마다 찍은 사람과 이용 조건을 적어 두었어요. 음식 그림은 휴대폰 기본 이모지예요.</p>
+    <p>하트와 다녀온 곳 기록은 내 휴대폰에만 저장돼요.</p>
+  </footer>
 
   <div class="share-bar">
     <div class="share-inner">
@@ -66,7 +81,7 @@
     </form>
   </dialog>
 
-  <script src="places.js?v=22"></script>
-  <script src="app.js?v=22"></script>
+  <script src="places.js?v=23"></script>
+  <script src="app.js?v=23"></script>
 </body>
 </html>
