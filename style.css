@@ -746,3 +746,29 @@ button { font: inherit; color: inherit; }
   line-height: 1.6;
 }
 .notice p { margin: 0 0 6px; }
+
+/* ── 내 위치 상자 (가까운 순) ── */
+.where {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  font-size: 14px;
+}
+.where p { margin: 0; }
+.where-place { display: flex; align-items: flex-start; gap: 6px; }
+.where-place svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--heart); }
+.where .where-acc { margin: 4px 0 0 24px; color: var(--ink-2); font-size: 13px; line-height: 1.5; }
+.where .where-links { display: flex; gap: 16px; margin: 4px 0 0 24px; }
+.where-links a, .where-links button {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

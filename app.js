@@ -19,6 +19,7 @@ let query = ""; // 검색어
 const NEAR = "__near"; // 지역 줄의 "가까운 순" 버튼
 // 가까운 순 버튼의 지도 핀 그림
 const PIN_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6-6.5-11.5a6.5 6.5 0 1 1 13 0c0 5.5-6.5 11.5-6.5 11.5z"/><circle cx="12" cy="10" r="2.3"/></svg>`;
+let myAcc = 0; // 내 위치의 오차 (미터)
 let myPos = null; // 내 위치 [위도, 경도]. 휴대폰 안에만 두고 어디에도 보내지 않아요
 let editingId = null;
 let editingStars = 0;
@@ -199,6 +200,26 @@ function prettyDist(km) {
   if (km < 10) return `${km.toFixed(1)}km`;
   return `${Math.round(km).toLocaleString()}km`;
 }
+// 내 위치가 어디로 잡혔는지 알려 주는 상자. 동네 이름은 휴대폰 안의 역 좌표로 계산해요
+// (위치가 밖으로 나가는 건 "지도에서 확인"을 직접 눌렀을 때뿐이에요)
+function whereHtml() {
+  const [area, ll] = Object.entries(STATION_LL).sort((a, b) => distKm(myPos, a[1]) - distKm(myPos, b[1]))[0];
+  const km = distKm(myPos, ll);
+  const place = km > 100
+    ? `도쿄에서 약 ${Math.round(distKm(myPos, STATION_LL["도쿄역"])).toLocaleString()}km 떨어진 곳`
+    : km > 3 ? `${area}에서 약 ${prettyDist(km)} 떨어진 곳` : `${area} 근처 (약 ${prettyDist(km)} 거리)`;
+  const map = `https://www.google.com/maps/search/?api=1&query=${myPos[0].toFixed(6)},${myPos[1].toFixed(6)}`;
+  return `
+    <div class="where">
+      <p class="where-place">${PIN_SVG}<span>내 위치: <b>${escapeHtml(place)}</b></span></p>
+      ${myAcc ? `<p class="where-acc">오차 약 ${prettyDist(myAcc / 1000)}${myAcc > 500 ? ". 위치가 대략적으로만 잡혔어요. 휴대폰 설정에서 '정확한 위치'를 켜고 다시 찾아 보세요." : ""}</p>` : ""}
+      <p class="where-links">
+        <a href="${map}" target="_blank" rel="noopener">지도에서 확인</a>
+        <button type="button" data-find-again>다시 찾기</button>
+      </p>
+    </div>`;
+}
+
 function findMe() {
   if (!navigator.geolocation) {
     toast("이 브라우저는 위치를 쓸 수 없어요");
@@ -208,6 +229,7 @@ function findMe() {
   navigator.geolocation.getCurrentPosition(
     (pos) => {
       myPos = [pos.coords.latitude, pos.coords.longitude];
+      myAcc = pos.coords.accuracy || 0;
       currentRegion = NEAR;
       currentArea = "전체";
       render();
@@ -216,7 +238,7 @@ function findMe() {
     (err) => {
       toast(err.code === 1 ? "위치 사용을 허용해야 가까운 순으로 볼 수 있어요" : "위치를 찾지 못했어요. 잠시 뒤 다시 눌러 주세요");
     },
-    { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
   );
 }
 
@@ -344,16 +366,18 @@ function renderList() {
       (currentArea === "전체" || p.area === currentArea)
   );
 
+  const where = currentRegion === NEAR && myPos ? whereHtml() : "";
+
   if (items.length === 0) {
     const msg = {
       liked: "가볼 곳이나 먹을 곳에서 하트를 누르면 여기에 모여요.",
       visited: "다녀온 곳에서 \"다녀왔어요\"를 누르면 날짜별로 여기에 모여요.",
     }[currentTab] || "이 분류·지역에 등록된 곳이 없어요.";
     if (query.trim()) {
-      $("list").innerHTML = `<p class="empty">'${escapeHtml(query.trim())}'에 맞는 곳이 없어요.<br>다른 말로 찾거나, 분류를 '전체'로 바꿔 보세요.</p>`;
+      $("list").innerHTML = `${where}<p class="empty">'${escapeHtml(query.trim())}'에 맞는 곳이 없어요.<br>다른 말로 찾거나, 분류를 '전체'로 바꿔 보세요.</p>`;
       return;
     }
-    $("list").innerHTML = `<p class="empty">${msg}</p>`;
+    $("list").innerHTML = `${where}<p class="empty">${msg}</p>`;
     return;
   }
 
@@ -378,6 +402,7 @@ function renderList() {
     const sorted = [...items].sort((a, b) => distOf(a) - distOf(b));
     const far = distOf(sorted[0]) > 100;
     $("list").innerHTML = `
+      ${where}
       <div class="region-block">
         <h2 class="region-title">내 위치에서 가까운 순<span>${sorted.length}곳</span></h2>
         ${far ? `<p class="near-note">지금 도쿄에서 멀리 있어서 거리가 크게 나와요. 도쿄에 가면 제대로 쓸 수 있어요.</p>` : ""}
@@ -577,6 +602,10 @@ $("searchClear").addEventListener("click", () => {
   $("searchInput").value = "";
   render();
   $("searchInput").focus();
+});
+
+$("list").addEventListener("click", (e) => {
+  if (e.target.closest("[data-find-again]")) findMe();
 });
 
 $("cats").addEventListener("click", (e) => {
