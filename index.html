@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=24">
+  <link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
   <header class="top">
@@ -40,7 +40,7 @@
 
   <footer class="notice">
     <p>영업시간·가격·휴무일은 바뀔 수 있어요. 가기 전에 지도나 타베로그로 한 번 더 확인해 주세요.</p>
-    <p>장소 사진은 위키미디어 공용의 자유 이용 사진이에요. 사진마다 찍은 사람과 이용 조건을 적어 두었어요. 음식 그림은 휴대폰 기본 이모지예요.</p>
+    <p>장소 사진은 위키미디어 공용의 자유 이용 사진이에요. 사진을 누르면 찍은 사람과 이용 조건이 나와요. 음식 그림은 휴대폰 기본 이모지예요.</p>
     <p>하트와 다녀온 곳 기록은 내 휴대폰에만 저장돼요.</p>
   </footer>
 
@@ -81,7 +81,17 @@
     </form>
   </dialog>
 
-  <script src="places.js?v=24"></script>
-  <script src="app.js?v=24"></script>
+  <!-- 사진 크게 보기 -->
+  <dialog class="photo-sheet" id="photoSheet" aria-labelledby="photoName">
+    <button type="button" class="photo-close" aria-label="닫기">✕</button>
+    <img id="photoBig" alt="">
+    <div class="photo-info">
+      <p id="photoName"></p>
+      <a id="photoCredit" target="_blank" rel="noopener"></a>
+    </div>
+  </dialog>
+
+  <script src="places.js?v=25"></script>
+  <script src="app.js?v=25"></script>
 </body>
 </html>

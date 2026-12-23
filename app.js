@@ -299,38 +299,43 @@ function centerActive(row, selector, should) {
   else if (!should) row.scrollLeft = 0;
 }
 
-function catTag(p) {
-  return p.cat ? `<span class="cat-tag">${escapeHtml(p.cat)}</span>` : "";
-}
 
-function photoHtml(p) {
+// 버튼에 쓰는 작은 그림들
+const icon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  photo: icon('<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.5"/><path d="m4 17 5-4 3.5 2.5L16 12l4.5 4"/>'),
+  shop: icon('<path d="M7 3v7M4.5 3v4.5a2.5 2.5 0 0 0 5 0V3M7 10v11M17 3c-2 1.500-3 4-3 7v3h3m0-10v18"/>'),
+  done: icon('<path d="m5 12.500 4.500 4.500L19 7.500"/>'),
+  eye: icon('<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>'),
+  expand: icon('<path d="M14 5h5v5M19 5l-6 6M10 19H5v-5M5 19l6-6"/>'),
+};
+
+// 사진 없는 "가볼 곳"에 쓰는 분류 그림
+const CAT_ICON = {
+  "신사·절": "⛩️", "미술관·박물관": "🖼️", "건축·명소": "🏙️", "전망·사진 명소": "📸",
+  "겨울 일루미네이션": "✨", "쇼핑·거리 구경": "🛍️", "밤·공연": "🎷",
+};
+
+// 카드 왼쪽의 작은 사진. 누르면 크게 보여요. 사진이 없으면 그림
+function thumbHtml(p) {
   const v = visits[p.id];
-  const stamp = v ? `<div class="stamp"><b>다녀옴</b><span>${prettyDate(v.date, false)}</span></div>` : "";
+  const stamp = v ? `<span class="stamp">다녀옴 ${prettyDate(v.date, false)}</span>` : "";
   if (p.photo) {
-    const credit = p.credit
-      ? `<a class="photo-credit" href="${escapeHtml(p.creditUrl || "#")}" target="_blank" rel="noopener">사진: ${escapeHtml(p.credit)}</a>`
-      : "";
-    return `<div class="photo"><img src="${escapeHtml(p.photo)}"${p.photoPos ? ` style="object-position:${escapeHtml(p.photoPos)}"` : ""} alt="${escapeHtml(p.name)} 사진" loading="lazy">${credit}${catTag(p)}${stamp}</div>`;
+    return `<button type="button" class="thumb" data-photo="${p.id}" aria-label="${escapeHtml(p.name)} 사진 크게 보기"><img src="${escapeHtml(p.photo)}"${p.photoPos ? ` style="object-position:${escapeHtml(p.photoPos)}"` : ""} alt="" loading="lazy"><span class="thumb-expand">${ICON.expand}</span>${stamp}</button>`;
   }
-  const icon = p.dish && typeof DISH_ICON !== "undefined" ? DISH_ICON[p.dish] : "";
-  if (icon) {
-    return `<div class="photo none has-dish"><span class="dish-icon" aria-hidden="true">${icon}</span><span class="dish-text"><b class="dish-name">${escapeHtml(p.dish)}</b>${p.jp ? `<span class="dish-jp">${escapeHtml(p.jp)}</span>` : ""}</span>${catTag(p)}${stamp}</div>`;
-  }
-  return `<div class="photo none"><span class="photo-jp">${escapeHtml(p.jp || p.name)}</span>${catTag(p)}${stamp}</div>`;
+  return `<div class="thumb none"><span aria-hidden="true">${DISH_ICON[p.dish] || CAT_ICON[p.cat] || "📍"}</span>${stamp}</div>`;
 }
 
-// 어디서 본 곳인지 작은 글씨로 (인스타 / 타베로그 / 둘 다)
+// 어디서 본 곳인지. 누르는 게 아니라 설명이에요
 function sourceHtml(p) {
-  const from = p.from || "insta";
-  if (from === "none") return "";
-  const parts = [];
-  if (from === "insta" || from === "both") parts.push("인스타");
-  if (from === "tabelog" || from === "both") {
-    parts.push(p.tabelog
-      ? `<a href="${escapeHtml(p.tabelog)}" target="_blank" rel="noopener">타베로그↗</a>`
-      : "타베로그");
-  }
-  return `<span class="item-src">${parts.join("·")}</span>`;
+  const text = { insta: "인스타", tabelog: "타베로그", both: "인스타·타베로그" }[p.from || "insta"];
+  return text ? `<p class="item-src">${ICON.eye}${text}에서 봤어요</p>` : "";
+}
+
+// 이름 뒤 괄호는 작고 흐리게: "스톤 (야키카레)"
+function nameHtml(p) {
+  const m = p.name.match(/^(.*\S)\s*(\([^()]*\))$/);
+  return m ? `${escapeHtml(m[1])} <small>${escapeHtml(m[2])}</small>` : escapeHtml(p.name);
 }
 
 function itemHtml(p) {
@@ -341,23 +346,47 @@ function itemHtml(p) {
     : "";
   return `
     <li class="item" style="--c:${areaInfo(p.area).color}">
-      ${photoHtml(p)}
-      <h3 class="item-name">${escapeHtml(p.name)}<span class="item-jp">${escapeHtml(p.jp || "")}</span></h3>
-      <button class="heart ${on ? "is-on" : ""}" data-like="${p.id}" aria-pressed="${on}" aria-label="${escapeHtml(p.name)} 하트">${on ? HEART_SVG : HEART_LINE_SVG}</button>
-      ${currentRegion === NEAR && myPos ? `<p class="item-dist"><b>${prettyDist(distOf(p))}</b> ${byStation(p) ? "역 기준 거리" : "직선거리"} · ${escapeHtml(p.area)}</p>` : ""}
+      <div class="item-head">
+        ${thumbHtml(p)}
+        <div class="item-title">
+          <p class="item-meta"><b>${escapeHtml(p.area)}</b>${escapeHtml(p.dish || p.cat)}</p>
+          <h3 class="item-name">${nameHtml(p)}</h3>
+          ${p.jp ? `<p class="item-jp">${escapeHtml(p.jp)}</p>` : ""}
+          ${currentRegion === NEAR && myPos ? `<p class="item-dist"><b>${prettyDist(distOf(p))}</b> ${byStation(p) ? "역 기준 거리" : "직선거리"}</p>` : ""}
+          ${sourceHtml(p)}
+        </div>
+        <button class="heart ${on ? "is-on" : ""}" data-like="${p.id}" aria-pressed="${on}" aria-label="${escapeHtml(p.name)} 하트">${on ? HEART_SVG : HEART_LINE_SVG}</button>
+      </div>
       <p class="item-desc">${escapeHtml(p.desc)}</p>
       ${p.tip ? `<p class="item-tip">${escapeHtml(p.tip)}</p>` : ""}
       ${p.address ? `<p class="item-address"><span>${escapeHtml(p.address)}</span><button class="copy-btn" data-copy="${escapeHtml(p.address)}">주소 복사</button></p>` : ""}
       ${note}
       <div class="item-links">
-        <a href="${mapUrl(p)}" target="_blank" rel="noopener">지도에서 보기</a>
-        <a href="${photoSearchUrl(p)}" target="_blank" rel="noopener">사진 보기</a>
-        ${sourceHtml(p)}
-        ${p.insta ? `<a href="${escapeHtml(p.insta)}" target="_blank" rel="noopener">${p.instaName ? `인스타 ${escapeHtml(p.instaName)}` : "인스타 게시물"}</a>` : ""}
-        <button class="visit-btn ${v ? "is-done" : ""}" data-visit="${p.id}">${v ? "기록 고치기" : "다녀왔어요"}</button>
+        <a href="${mapUrl(p)}" target="_blank" rel="noopener">${PIN_SVG}지도</a>
+        <a href="${photoSearchUrl(p)}" target="_blank" rel="noopener">${ICON.photo}사진</a>
+        ${p.tabelog ? `<a href="${escapeHtml(p.tabelog)}" target="_blank" rel="noopener">${ICON.shop}타베로그</a>` : ""}
+        ${p.insta ? `<a href="${escapeHtml(p.insta)}" target="_blank" rel="noopener">인스타</a>` : ""}
+        <button class="visit-btn ${v ? "is-done" : ""}" data-visit="${p.id}">${ICON.done}${v ? "기록 고치기" : "다녀왔어요"}</button>
       </div>
     </li>`;
 }
+
+// ── 사진 크게 보기 ──
+function openPhoto(id) {
+  const p = PLACES.find((x) => x.id === id);
+  if (!p || !p.photo) return;
+  $("photoBig").src = p.photo;
+  $("photoBig").alt = `${p.name} 사진`;
+  $("photoName").textContent = p.name;
+  $("photoCredit").textContent = p.credit ? `사진: ${p.credit}` : "";
+  $("photoCredit").href = p.creditUrl || "#";
+  $("photoCredit").hidden = !p.credit;
+  $("photoSheet").showModal();
+}
+// 링크(사진 출처)만 빼고 어디를 눌러도 닫혀요
+$("photoSheet").addEventListener("click", (e) => {
+  if (!e.target.closest("a")) $("photoSheet").close();
+});
 
 function renderList() {
   const items = placesShown().filter(
@@ -642,6 +671,11 @@ $("list").addEventListener("click", (e) => {
     else likes.add(id);
     saveAll();
     render();
+    return;
+  }
+  const thumb = e.target.closest("[data-photo]");
+  if (thumb) {
+    openPhoto(thumb.dataset.photo);
     return;
   }
   const visitBtn = e.target.closest(".visit-btn");
