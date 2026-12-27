@@ -9,14 +9,14 @@ const W_IMG={"tokyo-station": "station", "kitte": "kitte", "marunouchi-illum": "
 const strip=s=>s.replace(/\s*\(.*?\)\s*/g," ").trim();
 // 웹(plan 폴더) 안에서 열리면 상위 폴더의 사진을 쓴다
 const onSite=!!window.SITE,IMG_OF=Object.fromEntries(Object.entries(W_IMG).map(([a,b])=>[b,a]));
-const pic=k=>onSite?"../images/"+IMG_OF[k]+".jpg":"img/"+k+".jpg";
+const pic=k=>XIMG[k]?XIMG[k][0]:onSite?"../images/"+IMG_OF[k]+".jpg":"img/"+k+".jpg";
 const photoOf=p=>{if(!p.photo)return"";const k=W_IMG[p.photo.replace(/images\/|\.jpg/g,"")];return k?pic(k):onSite?"../"+p.photo:""};
 const GN=new Set(Object.values(G).flatMap(g=>g[1].map(x=>x[0]))),RG={};
 for(const r in REGIONS)REGIONS[r].forEach(a=>RG[a]=r);
 // [id, 가볼 곳 1, 분류, 이름, 지역, 권역, 설명, 메모, 지도 검색어, 위도, 경도, 추천 목록 이름, 쉬는 요일, 사진, 음식]
 const W=PLACES.filter(p=>!W_END.test(p.name)).map(p=>{const s=strip(p.name),n=W_AL[p.name]||(GN.has(s)?s:""),ll=n&&P[n]?P[n].slice(1):p.ll||COORDS[p.id]||STATION_LL[p.area]||[35.6812,139.7671];
  return[p.id,p.type==="spot"?1:0,p.cat||"",s.replace("에노시마 섬·에노시마 신사","에노시마 섬"),p.area||"",RG[p.area]||"기타",p.desc||"",W_TIP[p.name]||(n?"":p.tip||""),W_MAP[p.name]||p.map||p.jp||s,+ll[0],+ll[1],n,W_CL.filter(c=>c[1].test(p.name)).map(c=>c[0]).join(""),photoOf(p),p.dish||""]});
-const CR=PLACES.filter(p=>photoOf(p)).map(p=>[p.name,p.credit||"",p.creditUrl||""]);
+const CR=PLACES.filter(p=>photoOf(p)).map(p=>[p.name,p.credit||"",p.creditUrl||""]).concat(Object.values(XIMG).map(x=>x.slice(1)));
 // 일정 이름 → 웹의 장소 id
 const SW={"킷테와 도쿄역":["kitte","tokyo-station"],"마루노우치 나카도리":[/나카도리/],"카페 1894":[/^카페 1894/],"도쿄국제포럼":[/국제포럼/],"도버 스트리트 마켓 긴자":[/도버/],"국립신미술관":[/국립신미술관/],"아자부다이 힐즈":[/아자부다이/],"국립서양미술관":[/서양미술관/],"호류지보물관":[/호류지/],"히지리바시 다리":[/히지리바시/],"다이칸야마 츠타야":[/다이칸야마 츠타야/],"가조엔 백단계단":[/가조엔/],"에비스 가든 플레이스":[/가든 플레이스/],"고마치도리 거리":[/고마치도리/],"고쿠라쿠지역":[/고쿠라쿠지역/],"이나무라가사키":[/이나무라가사키/],"가마쿠라고교마에 건널목":[/건널목/],"에노시마 시캔들 일루미네이션":[/^에노시마 섬/],"시부야 스카이":[/시부야 스카이/],"영빈관 아카사카 이궁":[/영빈관/]};
 for(const k in SW)SW[k]=k==="킷테와 도쿄역"?W.filter(x=>/^킷테|^도쿄역 마루노우치/.test(x[3])).map(x=>x[0]):W.filter(x=>x[1]&&SW[k][0].test(x[3])||k==="카페 1894"&&SW[k][0].test(x[3])).map(x=>x[0]);
