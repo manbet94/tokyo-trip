@@ -25,6 +25,7 @@ const TRIP = {
 const AREAS = {
   "이케부쿠로":   { code: "JY", num: "13", color: "#80C241", station: "JR 야마노테선 이케부쿠로역" },
   "오츠카":       { code: "JY", num: "11", color: "#80C241", station: "JR 야마노테선 오츠카역" },
+  "닛포리":       { code: "JY", num: "07", color: "#80C241", station: "JR 야마노테선 닛포리역에서 걸어서" },
   "우에노":       { code: "JY", num: "05", color: "#80C241", station: "JR 야마노테선 우에노역" },
   "유시마":       { code: "C",  num: "13", color: "#00BB85", station: "치요다선 유시마역" },
   "오차노미즈":   { code: "M",  num: "20", color: "#F62E36", station: "마루노우치선 오차노미즈역" },
@@ -42,6 +43,7 @@ const AREAS = {
   "교바시":       { code: "G",  num: "10", color: "#F39700", station: "긴자선 교바시역" },
   "긴자":         { code: "G",  num: "09", color: "#F39700", station: "긴자선 긴자역" },
   "츠키지":       { code: "H",  num: "11", color: "#9CAEB7", station: "히비야선 츠키지역" },
+  "시오도메":     { code: "E",  num: "19", color: "#B6007A", station: "오에도선 시오도메역에서 걸어서" },
   "츠키시마":     { code: "Y",  num: "21", color: "#C1A470", station: "유라쿠초선 츠키시마역" },
   "도요스":       { code: "Y",  num: "22", color: "#C1A470", station: "유라쿠초선 도요스역" },
   "나가타초":     { code: "Z",  num: "05", color: "#8F76D6", station: "한조몬선 나가타초역" },
@@ -58,6 +60,7 @@ const AREAS = {
   "오기쿠보":     { code: "JC", num: "09", color: "#F15A22", station: "JR 주오선·마루노우치선 오기쿠보역 (신주쿠에서 10분쯤)" },
   "기치조지":     { code: "JC", num: "11", color: "#F15A22", station: "JR 주오선 기치조지역 (신주쿠에서 20분쯤)" },
   "시부야":       { code: "G",  num: "01", color: "#F39700", station: "긴자선 시부야역" },
+  "시모키타자와": { code: "OH", num: "07", color: "#2288CC", station: "오다큐선·이노카시라선 시모키타자와역" },
   "다이칸야마":   { code: "TY", num: "02", color: "#DA0442", station: "도큐 도요코선 다이칸야마역에서 걸어서" },
   "나카메구로":   { code: "H",  num: "01", color: "#9CAEB7", station: "히비야선 나카메구로역" },
   "에비스":       { code: "JY", num: "21", color: "#80C241", station: "JR 야마노테선 에비스역에서 걸어서" },
@@ -75,7 +78,7 @@ const AREAS = {
 
 // 분류: 탭 아래 버튼 줄에 이 순서대로 나와요. 장소마다 cat 에 이 중 하나를 적어요.
 const CATEGORIES = {
-  spot: ["신사·절", "미술관·박물관", "건축·명소", "전망·사진 명소", "겨울 일루미네이션", "쇼핑·거리 구경", "밤·공연"],
+  spot: ["미술관·박물관", "건축·명소", "전망·사진 명소", "공원·정원", "겨울 일루미네이션", "쇼핑·거리 구경", "밤·공연"],
   food: ["음식점", "카페·디저트", "술집"],
 };
 
@@ -98,35 +101,20 @@ const DISH_ICON = {
 // 큰 지역 묶음: 위쪽 첫 줄에 이 순서대로 나와요.
 // 새 역을 AREAS에 넣었으면 여기 알맞은 지역에도 이름을 넣어 주세요.
 const REGIONS = {
-  "이케부쿠로·우에노":  ["이케부쿠로", "오츠카", "우에노", "유시마"],
+  "이케부쿠로·우에노":  ["이케부쿠로", "오츠카", "닛포리", "우에노", "유시마"],
   "간다·아키하바라":    ["오차노미즈", "진보초", "간다", "아키하바라", "아사쿠사바시"],
   "아사쿠사·스카이트리": ["아사쿠사", "오시아게"],
-  "도쿄역·긴자":        ["도쿄역", "마루노우치", "니혼바시", "닌교초", "유라쿠초", "교바시", "긴자", "츠키지"],
+  "도쿄역·긴자":        ["도쿄역", "마루노우치", "니혼바시", "닌교초", "유라쿠초", "교바시", "긴자", "츠키지", "시오도메"],
   "츠키시마·도요스":    ["츠키시마", "도요스"],
   "롯폰기·아자부":      ["나가타초", "롯폰기잇초메", "롯폰기", "가미야초", "아자부주반", "니시아자부", "히로오"],
   "신주쿠":             ["요츠야", "신주쿠", "오기쿠보", "기치조지"],
-  "시부야·하라주쿠":    ["오모테산도", "하라주쿠", "시부야"],
+  "시부야·하라주쿠":    ["오모테산도", "하라주쿠", "시부야", "시모키타자와"],
   "에비스·메구로":      ["다이칸야마", "나카메구로", "에비스", "메구로", "지유가오카", "다카나와"],
   "가마쿠라·에노시마":  ["에노시마", "가마쿠라고교마에", "이나무라가사키", "고쿠라쿠지", "하세", "가마쿠라"],
 };
 
 const PLACES = [
   // ── 추천 장소 ──
-  {
-    id: "sensoji",
-    from: "none",
-    type: "spot", cat: "신사·절",
-    name: "센소지",
-    jp: "浅草寺",
-    area: "아사쿠사",
-    photo: "images/sensoji.jpg",
-    credit: "Akonnchiroll, CC0",
-    creditUrl: "https://commons.wikimedia.org/wiki/File:Sensoji_2023.jpg",
-    desc: "도쿄에서 가장 오래된 절. 빨간 본당과 큰 등이 달린 카미나리몬 앞에서 사진 찍기.",
-    tip: "아침 일찍 가면 사람이 적어요",
-    insta: "",
-    map: "浅草寺",
-  },
   {
     id: "shibuya-sky",
     from: "none",
@@ -142,21 +130,6 @@ const PLACES = [
     tip: "해 지는 시간 표는 미리 예약",
     insta: "",
     map: "SHIBUYA SKY",
-  },
-  {
-    id: "meiji",
-    from: "none",
-    type: "spot", cat: "신사·절",
-    name: "메이지 신궁",
-    jp: "明治神宮",
-    area: "하라주쿠",
-    photo: "images/meiji.jpg",
-    credit: "Akonnchiroll, CC BY-SA 4.0",
-    creditUrl: "https://commons.wikimedia.org/wiki/File:Meiji_Jingu_2023-3.jpg",
-    desc: "도심 한가운데 있는 큰 숲길 신사. 시끄러운 하라주쿠 바로 옆인데 조용해요.",
-    tip: "다케시타 거리랑 같이 둘러보기",
-    insta: "",
-    map: "明治神宮",
   },
   {
     id: "teamlab",
@@ -412,6 +385,48 @@ const PLACES = [
     map: "1 Chome-13-16 Nishiazabu, Minato City, Tokyo 106-0031",
   },
 
+  // ════════ 2026-12-28 조사해서 추가한 가볼 곳 ════════
+  { id: "tokyo-tower", from: "none", type: "spot", cat: "전망·사진 명소", name: "도쿄타워", jp: "東京タワー", area: "가미야초",
+    photo: "images/tokyo-tower.jpg", credit: "Akonnchiroll, CC BY-SA 4.0", creditUrl: "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_2023.jpg",
+    desc: "도쿄의 상징인 빨간 탑. 전망대에서 야경을 보거나, 아래에서 올려다보며 사진 찍기 좋아요.",
+    tip: "전망대 9:00~23:00. 요금은 바뀔 수 있으니 공식 사이트에서 확인",
+    address: "東京都港区芝公園4-2-8", map: "東京タワー" },
+  { id: "tocho", from: "none", type: "spot", cat: "전망·사진 명소", name: "도쿄도청 전망실", jp: "東京都庁 展望室", area: "신주쿠",
+    photo: "images/tocho.jpg", credit: "Kakidai, CC BY-SA 4.0", creditUrl: "https://commons.wikimedia.org/wiki/File:Tokyo_Metropolitan_Government_Building_2024.jpg",
+    desc: "무료로 올라가는 도청 건물 전망대. 신주쿠 고층 빌딩과 도쿄 시내가 넓게 보여요.",
+    tip: "무료. 남쪽 9:30~22:00 (첫째·셋째 화 휴무), 북쪽 9:30~17:30 (둘째·넷째 월 휴무)",
+    address: "東京都新宿区西新宿2-8-1", map: "東京都庁 展望室" },
+  { id: "shinjuku-gyoen", from: "none", type: "spot", cat: "공원·정원", name: "신주쿠 교엔", jp: "新宿御苑", area: "신주쿠",
+    photo: "images/shinjuku-gyoen.jpg", credit: "Basile Morin, CC BY-SA 4.0", creditUrl: "https://commons.wikimedia.org/wiki/File:Footbridge_over_a_pond_in_Shinjuku_Gyoen_National_Garden_and_NTT_DoCoMo_Yoyogi_Building,_Tokyo,_Japan.jpg",
+    desc: "빌딩 숲 옆의 넓은 정원. 연못과 잔디밭을 걷고, 따뜻한 온실도 구경할 수 있어요.",
+    tip: "500엔. 겨울은 9:00~16:00 입장, 월요일·연말연시 휴무. 가기 전 공식 사이트 확인",
+    address: "東京都新宿区内藤町11", map: "新宿御苑" },
+  { id: "hamarikyu", from: "none", type: "spot", cat: "공원·정원", name: "하마리큐 정원", jp: "浜離宮恩賜庭園", area: "시오도메",
+    photo: "images/hamarikyu.jpg", credit: "Kakidai, CC BY-SA 4.0", creditUrl: "https://commons.wikimedia.org/wiki/File:2018_Hama-riky%C5%AB_Garden_02.jpg",
+    desc: "고층 빌딩이 비치는 큰 연못 정원. 연못 가운데 찻집에서 차와 과자를 먹을 수 있어요.",
+    tip: "300엔. 9:00~17:00 (16:30까지 입장), 연말연시 휴무. 아사쿠사에서 배로 약 35분",
+    address: "東京都中央区浜離宮庭園1-1", map: "浜離宮恩賜庭園" },
+  { id: "borderless", from: "none", type: "spot", cat: "미술관·박물관", name: "팀랩 보더리스", jp: "teamLab Borderless", area: "가미야초",
+    photo: "images/borderless.jpg", credit: "DannyWithLove, CC BY-SA 4.0", creditUrl: "https://commons.wikimedia.org/wiki/File:TeamLab_Borderless_Azabudai_Hills.jpg",
+    desc: "빛으로 된 작품이 방을 넘나드는 전시. 아자부다이 힐즈 지하에 있어요.",
+    tip: "3,400엔부터, 예약 추천. 시간과 쉬는 날이 자주 바뀌니 공식 사이트 확인. 팀랩 플래닛과 비슷해서 하나만 가도 돼요",
+    address: "東京都港区虎ノ門5-9 麻布台ヒルズ ガーデンプラザB B1", map: "チームラボボーダレス 麻布台ヒルズ" },
+  { id: "teien", from: "none", type: "spot", cat: "미술관·박물관", name: "도쿄도 정원미술관", jp: "東京都庭園美術館", area: "메구로",
+    photo: "images/teien.jpg", credit: "Kakidai, CC BY-SA 4.0", creditUrl: "https://commons.wikimedia.org/wiki/File:Tokyo_Metropolitan_Teien_Art_Museum_02.jpg",
+    desc: "1933년에 지은 아르데코풍 저택을 그대로 쓰는 미술관. 건물과 잔디 정원이 예뻐요.",
+    tip: "10:00~18:00, 월요일 휴관. 다음 전시 2027/1/16 ~ 3/28",
+    address: "東京都港区白金台5-21-9", map: "東京都庭園美術館" },
+  { id: "yanaka", from: "none", type: "spot", cat: "쇼핑·거리 구경", name: "야나카 긴자", jp: "谷中銀座", area: "닛포리",
+    photo: "images/yanaka.jpg", credit: "SuFlyer, CC0", creditUrl: "https://commons.wikimedia.org/wiki/File:Yanaka_Ginza_Street_from_Yuyake_Dandan_(Oct_2024).jpg",
+    desc: "옛날 분위기가 남은 시장 골목. 멘치카츠 같은 간식을 먹으며 걷고, 입구 계단에서 노을을 봐요.",
+    tip: "가게마다 쉬는 날이 달라요",
+    map: "谷中銀座商店街" },
+  { id: "shimokitazawa", from: "none", type: "spot", cat: "쇼핑·거리 구경", name: "시모키타자와", jp: "下北沢", area: "시모키타자와",
+    photo: "images/shimokitazawa.jpg", credit: "深鸣, CC BY-SA 4.0", creditUrl: "https://commons.wikimedia.org/wiki/File:Shimokitazawa_Street_(20260227194844).jpg",
+    desc: "빈티지 옷 가게가 골목마다 모인 동네. 천천히 걸으며 구제 옷과 소품 구경하기 좋아요.",
+    tip: "역 옆 '미칸 시모키타'에도 구제 옷 가게가 있어요",
+    map: "下北沢駅" },
+
   // ════════ 2026-12-21 인스타 캡처 40장에서 추가 ════════
   // (주소가 게시물에 있으면 address, 없으면 가게 이름으로 지도 검색)
 
@@ -495,10 +510,6 @@ const PLACES = [
     photo: "images/kokomae.jpg", credit: "Quercus acuta, CC0", creditUrl: "https://commons.wikimedia.org/wiki/File:Kamakura_koukou_mae_Fumikiri_-_02.jpg",
     desc: "슬램덩크로 유명해진 바다 앞 기찻길. 바다와 에노덴 전철을 같이 보며 노을 즐기기.",
     tip: "현재 통제 중이라 풍경 사진만, 인물 사진은 어려워요", map: "鎌倉高校前駅" },
-  { id: "enoshima", type: "spot", cat: "신사·절", name: "에노시마 섬·에노시마 신사", jp: "江島神社", area: "에노시마",
-    photo: "images/enoshima.jpg", credit: "Aimaimyi, CC BY-SA 3.0", creditUrl: "https://commons.wikimedia.org/wiki/File:Enoshimajinja_-05.jpg",
-    desc: "섬 한 바퀴 산책 코스. 신사에서 물에 띄우는 운세 종이(미즈미쿠지)도 해 보기.",
-    tip: "꽤 많이 걸으니 운동화 추천. 반지 가챠도 있어요", map: "江島神社" },
 
   // ── 맛집 ──
   // 우에노·이케부쿠로·북쪽
@@ -1018,6 +1029,9 @@ const PLACES = [
 // [위도, 경도]. 오픈스트리트맵에서 주소·이름으로 찾은 값이라 수십~수백 m 차이가 날 수 있어요.
 // 새 장소를 넣고 여기에 좌표가 없으면, 그 장소의 역 좌표(STATION_LL)를 대신 써요.
 const STATION_LL = {
+  "닛포리": [35.72801, 139.77138],
+  "시오도메": [35.66324, 139.76027],
+  "시모키타자와": [35.66127, 139.66692],
   "오기쿠보": [35.70418, 139.62083],
   "이케부쿠로": [35.73195, 139.70663],
   "오츠카": [35.73143, 139.72927],
@@ -1067,9 +1081,13 @@ const STATION_LL = {
   "가마쿠라": [35.319, 139.55068],
 };
 const COORDS = {
-  "sensoji": [35.7134, 139.79553],
+  "tokyo-tower": [35.65845, 139.74554],
+  "tocho": [35.6903, 139.69155],
+  "shinjuku-gyoen": [35.68507, 139.70955],
+  "hamarikyu": [35.66018, 139.76382],
+  "borderless": [35.662, 139.74342],
+  "teien": [35.63684, 139.71928],
   "shibuya-sky": [35.65829, 139.70226],
-  "meiji": [35.67484, 139.69963],
   "teamlab": [35.64938, 139.78973],
   "akasaka": [35.68305, 139.72882],
   "nezu": [35.66224, 139.71726],
@@ -1098,7 +1116,6 @@ const COORDS = {
   "komachi": [35.31918, 139.5505],
   "gokurakuji": [35.30921, 139.52867],
   "kokomae": [35.30672, 139.50071],
-  "enoshima": [35.30034, 139.47984],
   "andra": [35.71347, 139.78237],
   "mutekiya": [35.72692, 139.71163],
   "tsukada": [35.72659, 139.71575],
