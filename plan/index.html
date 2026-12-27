@@ -108,7 +108,7 @@ const isUrl=v=>/^https?:\/\/\S+$/i.test(v||"");
 function when(d,k,x){if(!d.plans)return null;const c=d.id+pl(d),ut=S.t[d.id+"|"+x[0]],o=ut?[]:WHEN[c+"|"+x[0]]||[],t=ut||o[0]||((SLOT[c]||{})[k]||{})[x[1]];if(!t)return null;
  const A=allStops(d),q=s=>`‘${s[1]}’`,m=mins(t);let w;
  if(o[2])w=q(raw(d).find(s=>s[0]===o[2]))+" 대신";
- else if(!ut&&k==="ginza"&&d.id==="d2"&&x[1]==="m")w="‘아자부주반에서 저녁’ 대신, 숙소로 가는 길에";
+ else if(!ut&&k==="ginza"&&c==="d20"&&x[1]==="m")w="‘아자부주반에서 저녁’ 대신, 숙소로 가는 길에";
  else if(!ut&&c==="d41"&&k==="shinjuku"&&x[1]==="m"&&t==="18:00")w="‘53층에서 노을과 저녁’ 대신";
  else if(!ut&&c==="d10"&&x[1]==="m"&&t==="17:45"&&!/킷테/.test(x[4]+x[0]))w="‘킷테에서 저녁’ 대신";
  else{const e=A.find(s=>s[0]===t)||(x[1]==="m"&&A.find(s=>/점심|저녁/.test(s[1])&&m-mins(s[0])>0&&m-mins(s[0])<=45));if(e)w=q(e)+" 시간에";else{const a=A.filter(s=>mins(s[0])<m).pop(),b=A.find(s=>mins(s[0])>m);w=(a?q(a)+" 다음, ":"")+(b?q(b)+" 가기 전":"숙소 가기 전")}}
