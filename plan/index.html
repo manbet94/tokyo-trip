@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>도쿄 골라 가는 일정</title>
-<meta name="claude:search" content="도쿄 4박 5일 커플 여행 일정 페이지. 날짜마다 테마가 다른 두세 가지 일정 중 하나를 고르고, 같은 동네의 식당과 카페를 담아 나만의 일정을 만든다. 장소 사진, 이동 방법, 지도 링크, 예약할 곳이 있고 고른 내용을 복사할 수 있다. 여행 계획표, 트래블 플래너.">
+<meta name="claude:search" content="도쿄 4박 5일 커플 여행 일정 페이지. 테마가 다른 하루짜리 안을 원하는 날에 넣고, 같은 동네의 식당과 카페를 담아 나만의 일정을 만든다. 장소 사진, 이동 방법, 지도 링크, 예약할 곳이 있고 고른 내용을 복사할 수 있다. 여행 계획표, 트래블 플래너.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -27,7 +27,7 @@ nav small{display:block;font-size:13px;color:var(--sub);font-weight:400}
 nav [aria-selected=true]{border-color:var(--red);color:var(--red);font-weight:700}
 </style>
 <header><div class="w"><h1>도쿄, 날마다 골라 가기</h1>
-<p>2027년 1월 29일부터 2월 2일까지, 둘이서. 날짜마다 안을 하나씩 고르고 마음에 드는 식당을 담으세요. 원래 일정은 빼거나 시간을 바꿀 수 있고, 가고 싶은 곳도 직접 넣을 수 있어요.</p></div></header>
+<p>2027년 1월 29일부터 2월 2일까지, 둘이서. 하루짜리 안을 원하는 날에 넣고, 마음에 드는 식당을 담으세요. 안에 있는 일정은 빼거나 시간을 바꿀 수 있고, 가고 싶은 곳도 직접 넣을 수 있어요.</p></div></header>
 <nav aria-label="날짜"><div class="w" role="tablist" id="tabs"></div></nav>
 <style>
 main{padding-block:26px 60px}main h2{font-size:clamp(28px,6.5vw,38px)}
@@ -79,6 +79,12 @@ dialog{border:0;padding:0;width:min(100vw,720px);max-width:100vw;height:100dvh;m
 .ab button:nth-child(3):last-child{grid-column:1/-1;min-height:170px}.cb{display:grid;gap:10px;margin:14px 0 24px}.cb button{text-align:left;border:2px solid var(--line);background:none;color:inherit;border-radius:12px;padding:12px 14px;font:inherit;min-height:44px}.cb button[aria-pressed=true]{border-color:var(--red)}.cb b{display:block;font-size:17px}.cb i{font-style:normal;color:var(--red);font-weight:500;font-size:14px}.cb small{display:block;font-size:14.5px;color:var(--sub);line-height:1.45;margin-top:2px}
 .gd{background:var(--sky);border-radius:12px;margin:18px 0 4px;padding:0 16px;max-width:760px}.gd summary{list-style:none;cursor:pointer;padding:14px 34px 14px 0;position:relative;min-height:44px}.gd summary::-webkit-details-marker{display:none}.gd summary::after{content:"";position:absolute;right:4px;top:24px;width:9px;height:9px;border:solid var(--red);border-width:0 3px 3px 0;transform:rotate(45deg)}.gd[open] summary::after{transform:rotate(225deg);top:28px}.gd summary b{display:block;font:400 22px/1.2 "Do Hyeon",sans-serif}.gd summary span{font-size:15px}
 .gd h4{margin:20px 0 6px;font-size:16px}.gd ol,.gd ul{margin:0;padding-left:22px}.gd li{margin-bottom:7px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g2>div{background:var(--bg);border-radius:10px;padding:12px}.g2 b,.g2 em{display:block}.g2 em{font-style:normal;color:var(--red);font-size:14px;font-weight:500;margin-bottom:6px}.g2 p{font-size:14.5px;margin-top:5px;line-height:1.45}.gd dl{margin:0}.gd dt{font-weight:700;margin-top:8px}.gd dd{margin:0}.gl{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:14px}.gl a{min-height:44px;display:inline-flex;align-items:center}.gn{font-size:14px;color:var(--sub);padding-bottom:16px}
+.shut{color:var(--red)!important;font-weight:700}
+.bk[role=status]{margin:0 0 14px}.now{position:relative;border-radius:14px;overflow:hidden;background:var(--field)}.now img{width:100%;height:clamp(190px,42vw,320px);object-fit:cover}.now h2{position:absolute;inset:auto 0 0;padding:70px 16px 14px;color:#fff;background:linear-gradient(transparent,#160c0ae8 60%)}
+.mvd{margin-top:14px;max-width:760px}.mvd p{font-weight:700;margin-bottom:6px}.mvd>div{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--red);border-radius:12px;overflow:hidden}.mvd>div button{border:0;background:none;min-height:48px;font-weight:500;color:var(--red)}.mvd>div button+button{border-left:1px solid var(--red)}.mvd>div [aria-pressed=true]{background:var(--field);color:#fff;font-weight:700}.mvd :focus-visible{outline-offset:-4px}.mvd .more{margin-top:10px}
+.nm{display:grid;gap:5px;font-weight:500;margin-top:16px;max-width:520px}.nm input{font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--sub);border-radius:8px;min-height:44px;padding:6px 10px}.del{margin-top:36px;color:var(--red)}
+.pp{padding:0 16px 40px}.pp button{width:100%;display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:14px 0;align-items:center}.pp img,.pp>button>i{width:92px;height:92px;object-fit:cover;border-radius:10px;background:var(--field)}.pp b{display:block;font:400 21px/1.2 "Do Hyeon",sans-serif}.pp small{display:block;color:var(--sub);font-size:14.5px;margin-top:2px}.pp em{display:block;font-style:normal;font-size:14.5px;font-weight:500;margin-top:4px}.pp [aria-pressed=true] img,.pp [aria-pressed=true]>i{outline:4px solid var(--red);outline-offset:-4px}.pp .nb{display:block;border:1px solid var(--red);border-radius:12px;color:var(--red);font-weight:700;text-align:center;min-height:52px;margin-top:18px}
+.sw{margin-top:8px}.sw button{width:100%;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;min-height:52px;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 0}.sw i{font-style:normal;color:var(--red);text-decoration:underline;font-size:15px}
 .rain img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:12px 0}
 footer{background:var(--sky);padding-block:26px;font-size:14px}footer h2{font-size:22px}footer ul{padding-left:18px;margin:8px 0 0}footer p{margin-top:8px}
 </style>
@@ -87,8 +93,32 @@ footer{background:var(--sky);padding-block:26px;font-size:14px}footer h2{font-si
 <footer><div class="w"><h2>알아두세요</h2><p>이동 시간은 대략이에요. 가게 위치와 영업시간은 2026년 12월 24일에 구글 지도로 대조했어요. 임시 휴무가 있을 수 있으니 가기 전날 지도에서 다시 확인하세요.</p><p>장소 사진은 위키미디어 공용의 자유 이용 사진이고, 화면에 맞게 크기를 줄이고 잘라서 보여요.</p><ul id="cr"></ul></div></footer>
 <script>window.SITE=1;const v=Math.floor(Date.now()/6e5);for(const f of ["data.js","../places.js","web.js"])document.write('<script src="'+f+'?t='+v+'"><\/script>')</script>
 <script>{
-const $=q=>document.querySelector(q),K="tokyo2027";
-let S={plan:{},pick:{},off:{},t:{},ex:{},my:[],fill:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+const $=q=>document.querySelector(q),K="tokyo2027-2",K1="tokyo2027";
+// 안(하루 일정)은 날짜와 따로 있고, S.plan이 날짜마다 넣은 안의 id를 기억한다. 고친 내용은 모두 '안 id|이름'으로 저장해서 안을 옮겨도 따라간다.
+const B={};DAYS.forEach(d=>(d.plans||[]).forEach((p,i)=>B[p.id=d.id+i]=p));PLANS.forEach(p=>B[p.id]=p);
+const FREE=DAYS.filter(d=>d.free),DEF={d1:"d10",d2:"d20",d3:"d30",d4:"d40",d5:"d50"};
+const blank=()=>({v:2,plan:{...DEF},pick:{},off:{},t:{},ex:{},my:[],fill:{},mine:[]});
+// 없는 안이나 두 번 넣은 안을 바로잡는다
+function tidy(n){const own=n.mine.map(m=>m.id),all=[...PLANS.map(p=>p.id),...own];for(const d of DAYS)if(!d.free&&!d.plans.some(p=>p.id===n.plan[d.id]))n.plan[d.id]=DEF[d.id];
+ const seen=new Set,bad=[];for(const d of FREE){const p=n.plan[d.id];if(all.includes(p)&&!seen.has(p))seen.add(p);else bad.push(d)}
+ for(const d of bad){const p=[DEF[d.id],...all].find(p=>!seen.has(p));n.plan[d.id]=p;seen.add(p)}return n}
+// 예전 저장 내용(날짜마다 A·B·C·D)을 새 방식으로 옮긴다. 예전의 1/31 D안(d33)은 1/30 C안(d22)과 같은 안이다.
+function upgrade(o){const n=blank(),no=d=>+((o.plan||{})[d]||0),has=p=>["off","t","ex"].some(k=>Object.keys(o[k]||{}).some(x=>x.startsWith(p+"|")&&o[k][x]));
+ for(const d of DAYS){const id=d.id+no(d.id);n.plan[d.id]=id==="d33"?"d22":B[id]?id:DEF[d.id]}
+ if(no("d2")===2&&no("d3")===3)n.plan.d3="d30";
+ let win=no("d3")===3&&no("d2")!==2?"d33":"d22";const lose=win==="d33"?"d22":"d33";if(!has(win)&&has(lose))win=lose;
+ for(const k of["pick","off","ex","fill","t"])for(const x in o[k]||{}){const v=o[k][x],i=x.indexOf("|"),a=x.slice(0,i),r=x.slice(i);if(!v)continue;
+  if(a==="d22"||a==="d33"){if(a===win)n[k]["d22"+r]=v}
+  else if(/^d\d$/.test(a)){for(const p of Object.values(B)){const mine=p.id==="d22"?a===win.slice(0,2):p.id.startsWith(a);if(mine&&p.g.some(g=>G[g][1].some(y=>"|"+y[0]===r)))n[k][p.id+r]=v}}
+  else n[k][x]=v}
+ n.my=(o.my||[]).map(m=>({...m,d:m.d==="d3"&&no("d3")===3?"d22":n.plan[m.d]||m.d}));return tidy(n)}
+let S=blank();try{const s=localStorage.getItem(K),o=localStorage.getItem(K1);if(s)S=tidy(Object.assign(S,JSON.parse(s)));else if(o)S=upgrade(JSON.parse(o))}catch(e){S=blank()}
+const planOf=id=>{if(B[id])return B[id];const m=S.mine.find(m=>m.id===id);return{id,t:m?m.t:"내가 만든 안",s:"직접 채우는 안",p:"",why:"",stops:[],back:"",book:[],g:[],own:1}};
+// 글에서 넣은 날의 요일과 날짜에 맞는 말만 남긴다
+const fx=(t,d)=>String(t||"").replace(/\[\[(.*?)\]\]/g,(_,a)=>{const h=a.split("|").find(x=>x.slice(0,x.indexOf(":")).includes(d.dow));return h?h.slice(h.indexOf(":")+1):""}).replace(/\{날짜\}/g,d.date).replace(/\{예약\}/g,()=>{const[m,n]=d.date.split("/"),x=new Date(2027,m-1,n-14);return x.getMonth()+1+"월 "+x.getDate()+"일"});
+const shopShut=(n,d)=>W_CL.some(c=>c[0].includes(d.dow)&&c[1].test(n))?d.dow+"요일은 쉬어요":"";
+const stopShut=(n,d)=>SHUT[n]&&SHUT[n][0].includes(d.dow)?SHUT[n][1]:"";
+const shutP=w=>w?`<p class="shut">${w}. 빼거나 다른 곳으로 바꿔 주세요.</p>`:"";
 let flt="a",open={};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const gm=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q),gi=q=>"https://www.google.com/search?tbm=isch&q="+encodeURIComponent(q);
@@ -97,16 +127,16 @@ const gp=x=>gm(x[5])+(P[x[0]]&&P[x[0]][0]?"&query_place_id="+P[x[0]][0]:"");
 const mins=t=>{const[a,b]=t.split(":");return a*60+ +b};
 function near(x){const p=P[x[0]];if(!p)return"";let n="",m=1e9;for(const k in ST){const d=Math.hypot((ST[k][0]-p[1])*111000,(ST[k][1]-p[2])*90500);if(d<m){m=d;n=k}}return `${n}에서 걸어서 약 ${Math.max(1,Math.round(m*1.3/75))}분`}
 const place=(x,k)=>[G[k][0],near(x)].filter(Boolean).join(", ");
-const raw=d=>[...(d.base||[]),...d.plans[pl(d)].stops];
+const raw=d=>[...(d.base||[]),...cp(d).stops].map(s=>[s[0],s[1],s[2],fx(s[3],d),fx(s[4],d)]);
 const tsel=(id,v,auto)=>{const[h,m]=v?v.split(":").map(Number):[-1,0],M=[...new Set([...Array(12).keys()].map(i=>i*5).concat(m))].sort((a,b)=>a-b);return `<span class="ts" id="${id}"><select aria-label="시">${auto?`<option value=""${h<0?" selected":""}>자동</option>`:""}${[...Array(24).keys()].map(i=>`<option value="${i}"${i===h?" selected":""}>${i}시</option>`).join("")}</select><select aria-label="분">${M.map(i=>`<option value="${i}"${i===m?" selected":""}>${String(i).padStart(2,"0")}분</option>`).join("")}</select></span>`};
 const tval=e=>{const[a,b]=e.querySelectorAll("select");return a.value===""?"":a.value+":"+b.value.padStart(2,"0")};
-const ck=d=>d.id+pl(d),sk=(d,s)=>ck(d)+"|"+s[1];
+const ck=d=>d.date?S.plan[d.id]:d.id,cp=d=>planOf(ck(d)),sk=(d,s)=>ck(d)+"|"+s[1];
 const allStops=d=>raw(d).filter(s=>!S.off[sk(d,s)]).map(s=>S.t[sk(d,s)]?[S.t[sk(d,s)],...s.slice(1)]:s).sort((a,b)=>mins(a[0])-mins(b[0]));
 const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const dir=(a,b)=>"https://www.google.com/maps/dir/?api=1&travelmode=transit&origin="+encodeURIComponent(a)+"&destination="+encodeURIComponent(b);
-const extras=d=>(X[ck(d)]||[]).filter(x=>S.ex[ck(d)+"|"+x[0]]),customs=d=>S.my.filter(m=>m.d===d.id&&!m.off);
+const extras=d=>(X[ck(d)]||[]).map(x=>[...x.slice(0,3),fx(x[3],d),...x.slice(4)]).filter(x=>S.ex[ck(d)+"|"+x[0]]),customs=d=>S.my.filter(m=>m.d===ck(d)&&!m.off);
 const isUrl=v=>/^https?:\/\/\S+$/i.test(v||"");
-function when(d,k,x){if(!d.plans)return null;const c=d.id+pl(d),ut=S.t[d.id+"|"+x[0]],o=ut?[]:WHEN[c+"|"+x[0]]||[],t=ut||o[0]||((SLOT[c]||{})[k]||{})[x[1]];if(!t)return null;
+function when(d,k,x){if(!d.date)return null;const c=ck(d),ut=S.t[c+"|"+x[0]],o=ut?[]:WHEN[c+"|"+x[0]]||[],t=ut||o[0]||((SLOT[c]||{})[k]||{})[x[1]];if(!t)return null;
  const A=allStops(d),q=s=>`‘${s[1]}’`,m=mins(t);let w;
  if(o[2])w=q(raw(d).find(s=>s[0]===o[2]))+" 대신";
  else if(!ut&&k==="ginza"&&c==="d20"&&x[1]==="m")w="‘아자부주반에서 저녁’ 대신, 숙소로 가는 길에";
@@ -115,38 +145,37 @@ function when(d,k,x){if(!d.plans)return null;const c=d.id+pl(d),ut=S.t[d.id+"|"+
  else{const e=A.find(s=>s[0]===t)||(x[1]==="m"&&A.find(s=>/점심|저녁/.test(s[1])&&m-mins(s[0])>0&&m-mins(s[0])<=45));if(e)w=q(e)+" 시간에";else{const a=A.filter(s=>mins(s[0])<m).pop(),b=A.find(s=>mins(s[0])>m);w=(a?q(a)+" 다음, ":"")+(b?q(b)+" 가기 전":"숙소 가기 전")}}
  return{t,w:w+(o[1]?". "+o[1]:"")}}
 const SHARE="https://manbet94.github.io/tokyo-trip/plan/";
-const pack=()=>{const o={plan:S.plan,t:S.t,my:S.my.filter(m=>!m.off)};for(const k of["pick","off","ex","fill"])o[k]=Object.keys(S[k]||{}).filter(x=>S[k][x]);return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
-function unpack(v){try{const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(v.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)))),n={plan:{},t:{},my:[]},T=/^([01]?\d|2[0-3]):[0-5]\d$/;
- for(const k in o.plan||{})n.plan[k]=o.plan[k]?1:0;for(const k in o.t||{})if(T.test(o.t[k]))n.t[k]=o.t[k];
+const pack=()=>{const o={v:2,plan:S.plan,mine:S.mine,t:S.t,my:S.my.filter(m=>!m.off)};for(const k of["pick","off","ex","fill"])o[k]=Object.keys(S[k]||{}).filter(x=>S[k][x]);return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+function unpack(v){try{const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(v.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)))),n={...blank(),plan:{}},T=/^([01]?\d|2[0-3]):[0-5]\d$/;
+ if(o.v===2){for(const k in o.plan||{})n.plan[k]=String(o.plan[k]);n.mine=(Array.isArray(o.mine)?o.mine:[]).filter(m=>m&&/^u\w{1,20}$/.test(m.id)).slice(0,20).map(m=>({id:m.id,t:String(m.t||"").slice(0,30)}))}else for(const k in o.plan||{})n.plan[k]=+o.plan[k]||0;for(const k in o.t||{})if(T.test(o.t[k]))n.t[k]=o.t[k];
  for(const k of["pick","off","ex","fill"]){n[k]={};(Array.isArray(o[k])?o[k]:[]).forEach(x=>n[k][String(x)]=true)}
- n.my=(Array.isArray(o.my)?o.my:[]).filter(m=>m&&T.test(m.t)&&DAYS.some(d=>d.id===m.d)).map((m,i)=>({id:"i"+Date.now()+i,d:m.d,t:m.t,n:String(m.n||"").slice(0,60),q:String(m.q||"").slice(0,400),m:String(m.m||"").slice(0,120),...(m.w?{w:String(m.w)}:{})}));return n}catch(e){return null}}
+ n.my=(Array.isArray(o.my)?o.my:[]).filter(m=>m&&T.test(m.t)&&(o.v===2?B[m.d]||n.mine.some(u=>u.id===m.d):DAYS.some(d=>d.id===m.d))).map((m,i)=>({id:"i"+Date.now()+i,d:m.d,t:m.t,n:String(m.n||"").slice(0,60),q:String(m.q||"").slice(0,400),m:String(m.m||"").slice(0,120),...(m.w?{w:String(m.w)}:{})}));return o.v===2?tidy(n):upgrade(n)}catch(e){return null}}
 const cur=()=>{const h=location.hash.slice(1);return h==="my"||DAYS.some(d=>d.id===h)?h:"d1"};
-const pl=d=>S.plan[d.id]||0;
-const items=(d,k)=>G[k][1].filter(x=>!(x[8]==="sat"&&d.id==="d2")&&!(d.plans&&(HIDE[ck(d)]||[]).includes(x[0])));
-const picked=d=>d.plans[pl(d)].g.flatMap(k=>items(d,k).filter(x=>S.pick[d.id+"|"+x[0]]).map(x=>({x,k,h:when(d,k,x)})));
+const items=(d,k)=>G[k][1].filter(x=>!(x[8]==="sat"&&ck(d).startsWith("d2"))&&!(HIDE[ck(d)]||[]).includes(x[0]));
+const picked=d=>cp(d).g.flatMap(k=>items(d,k).filter(x=>S.pick[ck(d)+"|"+x[0]]).map(x=>({x,k,h:when(d,k,x)})));
 const KN={m:"식사",c:"카페·디저트",b:"술"};
 const ctl=(key,t,name,rm)=>`<button class="out" data-tb="${esc(key)}" data-v="${t}" aria-label="${esc(name)} 시간 바꾸기">시간 바꾸기</button>${rm}`;
 const ways=(prev,q)=>prev!==q?`<a href="${dir(prev,q)}" target="_blank" rel="noopener">길찾기</a>`:"";
-function pstop({x,k,h},d,L,prev){const l=mins(h.t)<930,dup=x[1]==="m"&&L.filter(o=>o.x[1]==="m"&&(mins(o.h.t)<930)===l).length>1,id=d.id+"|"+x[0];
- return `<li class="pk"><time>${h.t}</time><div><p class="mv"><span class="tag p">담은 ${KN[x[1]]}</span></p><h3>${x[0]}</h3><p>${x[2]}</p><dl><dt>어디</dt><dd>${place(x,k)}</dd><dt>언제</dt><dd>${h.w}</dd><dt>메모</dt><dd>${x[4]}</dd></dl>${dup?`<p class="dup">${l?"점심":"저녁"} 후보를 두 곳 이상 담았어요. 한 곳만 골라도 충분해요.</p>`:""}<div class="l"><a href="${gp(x)}" target="_blank" rel="noopener">지도</a>${ways(prev,x[5])}${ctl(id,h.t,x[0],`<button class="out" data-p="${id}" aria-label="${x[0]} 빼기">빼기</button>`)}</div></div></li>`}
+function pstop({x,k,h},d,L,prev){const l=mins(h.t)<930,dup=x[1]==="m"&&L.filter(o=>o.x[1]==="m"&&(mins(o.h.t)<930)===l).length>1,id=ck(d)+"|"+x[0];
+ return `<li class="pk"><time>${h.t}</time><div><p class="mv"><span class="tag p">담은 ${KN[x[1]]}</span></p><h3>${x[0]}</h3>${shutP(shopShut(x[0],d))}<p>${x[2]}</p><dl><dt>어디</dt><dd>${place(x,k)}</dd><dt>언제</dt><dd>${h.w}</dd><dt>메모</dt><dd>${x[4]}</dd></dl>${dup?`<p class="dup">${l?"점심":"저녁"} 후보를 두 곳 이상 담았어요. 한 곳만 골라도 충분해요.</p>`:""}<div class="l"><a href="${gp(x)}" target="_blank" rel="noopener">지도</a>${ways(prev,x[5])}${ctl(id,h.t,x[0],`<button class="out" data-p="${id}" aria-label="${x[0]} 빼기">빼기</button>`)}</div></div></li>`}
 function estop(x,d,prev){const id=ck(d)+"|"+x[0],t=S.t[id]||x[1];
- return `<li class="pk"><time>${t}</time><div><p class="mv"><span class="tag p">추가한 곳</span></p><h3>${x[0]}</h3><p>${x[3]}</p><p class="mv">${near(x)}</p><div class="l"><a href="${gx(x)}" target="_blank" rel="noopener">지도</a>${ways(prev,x[4])}${ctl(id,t,x[0],`<button class="out" data-x="${id}" aria-label="${x[0]} 빼기">빼기</button>`)}</div></div></li>`}
+ return `<li class="pk"><time>${t}</time><div><p class="mv"><span class="tag p">추가한 곳</span></p><h3>${x[0]}</h3>${shutP(stopShut(x[0],d))}<p>${x[3]}</p><p class="mv">${near(x)}</p><div class="l"><a href="${gx(x)}" target="_blank" rel="noopener">지도</a>${ways(prev,x[4])}${ctl(id,t,x[0],`<button class="out" data-x="${id}" aria-label="${x[0]} 빼기">빼기</button>`)}</div></div></li>`}
 const gx=x=>gm(x[4])+(x[5]?"&query_place_id="+x[5]:"");
 const mq=m=>m.q&&!isUrl(m.q)?m.q:m.n;
-function cstop(m,d,prev){return `<li class="pk"><time>${m.t}</time><div><p class="mv"><span class="tag p">${m.w?"내 웹에서 추가":"직접 추가"}</span></p><h3>${esc(m.n)}</h3>${wx(m)?`<p>${wx(m)[6]}</p>${wnote(wx(m))?`<p class="mv">${wnote(wx(m))}</p>`:""}`:""}${m.m?`<p>${esc(m.m)}</p>`:""}<div class="l"><a href="${isUrl(m.q)?esc(m.q):wx(m)?wmap(wx(m)):gm(mq(m))}" target="_blank" rel="noopener">지도</a>${ways(prev,mq(m))}${ctl("my|"+m.id,m.t,m.n,`<button class="out" data-c="${m.id}" aria-label="${esc(m.n)} 빼기">빼기</button>`)}</div></div></li>`}
+function cstop(m,d,prev){return `<li class="pk"><time>${m.t}</time><div><p class="mv"><span class="tag p">${m.w?"내 웹에서 추가":"직접 추가"}</span></p><h3>${esc(m.n)}</h3>${shutP(wx(m)&&wx(m)[12].includes(d.dow)?d.dow+"요일은 쉬어요":"")}${wx(m)?`<p>${wx(m)[6]}</p>${wnote(wx(m))?`<p class="mv">${wnote(wx(m))}</p>`:""}`:""}${m.m?`<p>${esc(m.m)}</p>`:""}<div class="l"><a href="${isUrl(m.q)?esc(m.q):wx(m)?wmap(wx(m)):gm(mq(m))}" target="_blank" rel="noopener">지도</a>${ways(prev,mq(m))}${ctl("my|"+m.id,m.t,m.n,`<button class="out" data-c="${m.id}" aria-label="${esc(m.n)} 빼기">빼기</button>`)}</div></div></li>`}
 function sstop(s,d,short,prev,moved){const id=sk(d,s),fix=(d.base||[]).some(b=>b[1]===s[1]),q=MQ[s[1]]||s[1];
- return `<li><time>${s[0]}</time><div>${moved?`<p class="mv">앞 장소가 바뀌었어요. 이동은 길찾기로 확인하세요</p>`:s[4]?`<p class="mv">${s[4]}</p>`:""}<h3>${s[1]}</h3>${short?"":`<p>${s[3]}</p>${s[2]?`<img src="${pic(s[2])}" loading="lazy" alt="${s[1]}">`:""}`}${fix?"":`<div class="l">${short?"":`<a href="${gm(q)}" target="_blank" rel="noopener">지도</a>`}${ways(prev,q)}${ctl(id,s[0],s[1],`<button class="out" data-o="${id}" aria-label="${s[1]} 빼기">빼기</button>`)}</div>`}</div></li>`}
+ return `<li><time>${s[0]}</time><div>${moved?`<p class="mv">앞 장소가 바뀌었어요. 이동은 길찾기로 확인하세요</p>`:s[4]?`<p class="mv">${s[4]}</p>`:""}<h3>${s[1]}</h3>${shutP(stopShut(s[1],d))}${short?"":`<p>${s[3]}</p>${s[2]?`<img src="${pic(s[2])}" loading="lazy" alt="${s[1]}">`:""}`}${fix?"":`<div class="l">${short?"":`<a href="${gm(q)}" target="_blank" rel="noopener">지도</a>`}${ways(prev,q)}${ctl(id,s[0],s[1],`<button class="out" data-o="${id}" aria-label="${s[1]} 빼기">빼기</button>`)}</div>`}</div></li>`}
 function seq(d,g){const pn=new Set(picked(d).map(p=>p.x[0]));return [...allStops(d).filter(s=>!pn.has(s[1])).map(s=>({m:mins(s[0]),o:0,k:"s",v:s,q:MQ[s[1]]||s[1]})),...picked(d).map(v=>({m:mins(v.h.t),o:1,k:"p",v,q:v.x[5]})),...extras(d).map(v=>({m:mins(S.t[ck(d)+"|"+v[0]]||v[1]),o:2,k:"x",v,q:v[4]})),...customs(d).map(v=>({m:mins(v.t),o:3,k:"c",v,q:mq(v)})),...(g?raw(d).filter(s=>S.off[sk(d,s)]&&!S.fill[sk(d,s)]).map(v=>({m:mins(v[0]),o:-1,k:"g",v})):[])].sort((a,b)=>a.m-b.m||a.o-b.o)}
 function line(d,short){const L=picked(d),R=raw(d).map(s=>s[1]);let prev=HOTEL,pn=null;
  return seq(d,1).map(({k,v,q})=>{let h;if(k==="g")return `<li class="gp"><time>${v[0]}</time><div><p><s>${v[1]}</s> 뺀 자리</p><div class="l"><button class="out go" data-pk="${d.id}" data-at="${sk(d,v)}">다른 곳 넣기</button><button class="out" data-o="${sk(d,v)}" aria-label="${v[1]} 되돌리기">되돌리기</button></div></div></li>`;if(k==="s"){const ri=R.indexOf(v[1]);h=sstop(v,d,short,prev,(ri>0?R[ri-1]:null)!==pn);pn=v[1]}else if(k==="p"){h=pstop(v,d,L,prev);if(R.includes(v.x[0]))pn=v.x[0]}else{h=k==="x"?estop(v,d,prev):cstop(v,d,prev);pn="+"}prev=q;return h}).join("")}
-function after(d){const gone=raw(d).filter(s=>S.off[sk(d,s)]&&S.fill[sk(d,s)]),any=raw(d).some(s=>S.off[sk(d,s)]),mg=S.my.filter(m=>m.d===d.id&&m.off),c=ck(d);
- const ch=any||mg.length||extras(d).length||customs(d).length||Object.keys(S.t).some(k=>S.t[k]&&(k.startsWith(c+"|")||k.startsWith(d.id+"|")));
- return (gone.length||mg.length?`<div class="gone"><b>뺀 일정</b>${gone.map(s=>`<p><span>${s[1]}</span><button class="out" data-o="${sk(d,s)}" aria-label="${s[1]} 되돌리기">되돌리기</button></p>`).join("")}${mg.map(m=>`<p><span>${esc(m.n)}</span><button class="out" data-c="${m.id}" aria-label="${esc(m.n)} 되돌리기">되돌리기</button></p>`).join("")}</div>`:"")+(ch?`<button class="more" data-rs="${d.id}">이 날 일정 처음대로 돌리기</button>`:"")+`<button class="cp" data-pk="${d.id}">일정에 없는 장소 골라 넣기</button>`}
+function after(d){const gone=raw(d).filter(s=>S.off[sk(d,s)]&&S.fill[sk(d,s)]),any=raw(d).some(s=>S.off[sk(d,s)]),mg=S.my.filter(m=>m.d===ck(d)&&m.off),c=ck(d);
+ const ch=any||mg.length||extras(d).length||customs(d).length||Object.keys(S.t).some(k=>S.t[k]&&k.startsWith(c+"|"));
+ return (gone.length||mg.length?`<div class="gone"><b>뺀 일정</b>${gone.map(s=>`<p><span>${s[1]}</span><button class="out" data-o="${sk(d,s)}" aria-label="${s[1]} 되돌리기">되돌리기</button></p>`).join("")}${mg.map(m=>`<p><span>${esc(m.n)}</span><button class="out" data-c="${m.id}" aria-label="${esc(m.n)} 되돌리기">되돌리기</button></p>`).join("")}</div>`:"")+(ch&&!cp(d).own?`<button class="more" data-rs="${d.id}">이 안 처음대로 돌리기</button>`:"")+`<button class="cp" data-pk="${d.id}">일정에 없는 장소 골라 넣기</button>`}
 const last=d=>{const a=seq(d);return a.length?a[a.length-1].q:HOTEL};
-function home(d){const p=d.plans[pl(d)],a=seq(d).filter(e=>e.k!=="p").pop(),same=a&&a.k==="s"&&a.v[1]===raw(d).slice(-1)[0][1];
+function home(d){const p=cp(d);if(p.own&&!seq(d).length)return"";const a=seq(d).filter(e=>e.k!=="p").pop(),same=a&&a.k==="s"&&a.v[1]===raw(d).slice(-1)[0][1];
  if(d.id==="d5")return `<div class="bk"><b>비행기</b> ${p.back}</div>`;
- return `<div class="bk"><b>숙소로</b> ${same?p.back:"마지막 장소가 바뀌었어요."} <a href="${dir(last(d),HOTEL)}" target="_blank" rel="noopener">숙소까지 길찾기</a></div>`}
-const books=d=>{const g=raw(d).filter(s=>S.off[sk(d,s)]).map(s=>s[1]);return d.plans[pl(d)].book.filter(b=>!g.some(n=>b.includes(n)))};
+ return `<div class="bk"><b>숙소로</b> ${same?p.back:p.own?"":"마지막 장소가 바뀌었어요."} <a href="${dir(last(d),HOTEL)}" target="_blank" rel="noopener">숙소까지 길찾기</a></div>`}
+const books=d=>{const g=raw(d).filter(s=>S.off[sk(d,s)]).map(s=>s[1]);return cp(d).book.map(b=>{const s=raw(d).find(s=>b.startsWith(s[1]+",")),t=s&&S.t[sk(d,s)];b=fx(b,d);return t?b.replace(/\d+:\d\d/,t):b}).filter(b=>!g.some(n=>b.includes(n)))};
 const bookBox=d=>books(d).length?`<div class="bk"><b>예약할 곳</b><br>${books(d).join("<br>")}</div>`:"";
 const wx=m=>m.w&&W.find(x=>x[0]===m.w);
 const gx1=n=>{for(const k in G){const x=G[k][1].find(x=>x[0]===n);if(x)return x}};
@@ -159,7 +188,7 @@ let pk={type:"all",reg:"",q:"",n:30};
 function openPick(id,at){const d=DAYS.find(d=>d.id===id),a=seq(d,1);let t,c;
  if(at){const e=a.find(e=>e.k==="g"&&sk(d,e.v)===at);t=e.v[0];c=spot(e)||spot([...a].reverse().find(x=>x.m<e.m&&spot(x)))}
  const pts=(at?[{m:mins(t),c}]:a.filter(e=>e.k!=="g"&&!(e.k==="s"&&(d.base||[]).some(b=>b[1]===e.v[1]))).map(e=>({m:e.m,c:spot(e)}))).filter(p=>p.c);
- pk={d,at,pts:pts.length?pts:[{m:id==="d5"?420:1080,c:[35.6749,139.7770]}],type:"all",reg:"",q:"",n:30};
+ pk={d,at,pts:pts.length?pts:[{m:id==="d5"?420:d.free?570:1080,c:[35.6749,139.7770]}],type:"all",reg:"",q:"",n:30};
  $("#dlg").innerHTML=`<div class="dh"><div><h2>${d.date} ${d.dow}에 넣기</h2><button id="px" aria-label="닫기">닫기</button></div>${at?`<p>‘${esc(at.split("|")[1])}’ 대신 넣을 곳이에요.</p>`:"<p class=\"c\">시간을 ‘자동’으로 두면 가까운 일정 뒤에 들어가요.</p>"}<div class="dr"><div class="tl"><span>시간</span>${tsel("pt",t||"",!at)}</div><label>지역<select id="pr"><option value="">가까운 순</option>${[...new Set(W.map(x=>x[5]))].map(v=>`<option>${v}</option>`).join("")}</select></label></div><input id="pq" type="search" placeholder="찾기, 또는 넣을 곳 이름 적기" aria-label="장소 찾기" autocomplete="off"><div class="f" id="pf"></div></div><div id="pl"></div>`;
  list();$("#dlg").showModal();$("#dlg").scrollTop=0}
 const dist=x=>pk.pts.map(p=>({p,km:Math.hypot((x[9]-p.c[0])*111,(x[10]-p.c[1])*90.5)})).sort((a,b)=>a.km-b.km)[0];
@@ -175,24 +204,24 @@ function list(){const u=used(),q=pk.q.trim().toLowerCase(),shut=x=>x[12].include
  const raw0=pk.q.trim(),has=raw0&&W.filter(x=>u.has(x[0])&&x[3].toLowerCase().includes(q)).slice(0,3);
  $("#pl").innerHTML=(raw0?`${has.length?`<p class="none">${has.map(x=>x[3]).join(", ")}: 이미 일정에 있어요.</p>`:""}<button class="more own" id="po">‘${esc(raw0)}’ 이름으로 직접 넣기</button>`:"")+(L.length?`<ul class="r">${L.slice(0,pk.n).map(({x,km})=>`<li${shut(x)?' class="sh"':""}><div>${x[13]&&x[1]?`<img src="${esc(x[13])}" alt="" loading="lazy">`:""}<span class="tag">${x[2]}</span>${shut(x)?`<span class="tag p">${pk.d.dow}요일은 쉬어요</span>`:""}<br><b>${x[3]}</b>${x[14]?` <span class="c">${x[14]}</span>`:""}</div><button class="pick" data-w="${x[0]}" aria-label="${x[3]} 넣기">넣기</button><p>${x[6]}</p><p class="hw">${x[4]}, ${km<.15?"일정 바로 근처":`일정에서 직선으로 약 ${km<1?Math.round(km*10)*100+"m":km.toFixed(km<10?1:0)+"km"}`}${wnote(x)?`<br>${wnote(x)}`:""}</p><div class="l"><a href="${wmap(x)}" target="_blank" rel="noopener">지도</a><a href="${gi(x[8])}" target="_blank" rel="noopener">사진</a></div></li>`).join("")}</ul>${L.length>pk.n?`<button class="more" id="pm">${L.length-pk.n}곳 더 보기</button>`:""}`:`<p class="none">${raw0&&!has.length?"내 웹에는 없는 곳이에요. 위 버튼으로 직접 넣을 수 있어요.":"더 보여 줄 곳이 없어요."}</p>`)}
 function choose(id){const x=W.find(x=>x[0]===id),d=pk.d,t=(tval($("#pt"))||(pk.at?Math.floor(pk.pts[0].m/60)+":"+String(pk.pts[0].m%60).padStart(2,"0"):autoT(x))).replace(/^0/,"");let name=x[3];
- const r=raw(d).find(s=>S.off[sk(d,s)]&&(SW[s[1]]||[]).includes(id)),k=x[11]&&d.plans[pl(d)].g.find(k=>items(d,k).some(y=>y[0]===x[11]));
+ const r=raw(d).find(s=>S.off[sk(d,s)]&&(SW[s[1]]||[]).includes(id)),k=x[11]&&cp(d).g.find(k=>items(d,k).some(y=>y[0]===x[11]));
  if(r){delete S.off[sk(d,r)];delete S.fill[sk(d,r)];S.t[sk(d,r)]=t;name=r[1]}
- else if(k){S.pick[d.id+"|"+x[11]]=true;S.t[d.id+"|"+x[11]]=t;name=x[11]}
- else S.my.push({id:"w"+Date.now(),d:d.id,t,n:x[3],q:x[8],m:"",w:id});
+ else if(k){S.pick[ck(d)+"|"+x[11]]=true;S.t[ck(d)+"|"+x[11]]=t;name=x[11]}
+ else S.my.push({id:"w"+Date.now(),d:ck(d),t,n:x[3],q:x[8],m:"",w:id});
  done(d,name,!(r&&sk(d,r)===pk.at))}
 function done(d,name,fill){if(pk.at&&fill)S.fill[pk.at]=1;
  save();$("#dlg").close();draw();
  const box=cur()==="my"?document.querySelectorAll(".my")[DAYS.indexOf(d)]:$("#m"),li=[...box.querySelectorAll(".st li")].find(l=>l.querySelector("h3")&&l.querySelector("h3").textContent===name);
  if(li){li.scrollIntoView({block:"center"});li.classList.add("nw")}}
-function own(){const d=pk.d,n=pk.q.trim().slice(0,60);if(!n)return;const l=seq(d).pop(),m=pk.at?pk.pts[0].m:Math.min((l?l.m:1080)+45,1380),t=(tval($("#pt"))||Math.floor(m/60)+":"+String(m%60).padStart(2,"0")).replace(/^0/,"");S.my.push({id:"c"+Date.now(),d:d.id,t,n,q:"",m:""});done(d,n,true)}
+function own(){const d=pk.d,n=pk.q.trim().slice(0,60);if(!n)return;const l=seq(d).pop(),m=pk.at?pk.pts[0].m:Math.min(l?l.m+45:d.free?600:1125,1380),t=(tval($("#pt"))||Math.floor(m/60)+":"+String(m%60).padStart(2,"0")).replace(/^0/,"");S.my.push({id:"c"+Date.now(),d:ck(d),t,n,q:"",m:""});done(d,n,true)}
 let draft={},msg="";
-function adder(d){const L=X[ck(d)]||[];return `<section class="add" id="add"><h2>더 넣을 곳</h2>${L.length?"<p>웹에 없는 근처 장소예요.</p>":""}${L.length?`<ul class="r">${L.map(x=>{const id=ck(d)+"|"+x[0],on=!!S.ex[id];return `<li><div><span class="tag">${x[2]}</span><br><b>${x[0]}</b></div><button class="pick" data-x="${id}" aria-pressed="${on}" aria-label="${x[0]} 넣기">${on?"넣음":"넣기"}</button><p>${x[3]}</p><p class="hw">${near(x)}<br><b>${x[1]}</b> 추천</p><div class="l"><a href="${gx(x)}" target="_blank" rel="noopener">지도</a><a href="${gi(x[4])}" target="_blank" rel="noopener">사진</a></div></li>`}).join("")}</ul>`:""}
+function adder(d){const L=X[ck(d)]||[];return `<section class="add" id="add"><h2>더 넣을 곳</h2>${L.length?"<p>웹에 없는 근처 장소예요.</p>":""}${L.length?`<ul class="r">${L.map(x=>{const id=ck(d)+"|"+x[0],on=!!S.ex[id];return `<li><div><span class="tag">${x[2]}</span><br><b>${x[0]}</b></div><button class="pick" data-x="${id}" aria-pressed="${on}" aria-label="${x[0]} 넣기">${on?"넣음":"넣기"}</button><p>${fx(x[3],d)}</p><p class="hw">${near(x)}<br><b>${x[1]}</b> 추천</p><div class="l"><a href="${gx(x)}" target="_blank" rel="noopener">지도</a><a href="${gi(x[4])}" target="_blank" rel="noopener">사진</a></div></li>`}).join("")}</ul>`:""}
  <div class="fm"><h3>목록에 없는 곳 직접 적기</h3><label>장소 이름<input id="fn" type="text" maxlength="60" autocomplete="off" value="${esc(draft.n||"")}"></label><div class="tl"><span>시간</span>${tsel("ft",draft.t||"20:00")}</div><label>지도 링크나 주소 (안 써도 돼요)<input id="fq" type="text" maxlength="400" autocomplete="off" value="${esc(draft.q||"")}"></label><label>메모 (안 써도 돼요)<input id="fm" type="text" maxlength="120" autocomplete="off" value="${esc(draft.m||"")}"></label><button class="cp" id="fa">${d.date} 일정에 넣기</button><p id="fs" role="status">${esc(msg)}</p></div></section>`}
-function row(x,d,k){const id=d.id+"|"+x[0],on=!!S.pick[id],h=when(d,k,x);
- return `<li><div>${x[7]?'<span class="tag p">추천</span>':""}<span class="tag">${src[x[3]]}</span><br><b>${x[0]}</b> <span class="c">${x[2]}</span></div><button class="pick" data-p="${id}" aria-pressed="${on}" aria-label="${x[0]} 담기">${on?"담음":"담기"}</button><p>${x[4]}</p><p class="hw">${place(x,k)}${h?`<br><b>${h.t}</b> ${h.w}`:""}</p><div class="l"><a href="${gp(x)}" target="_blank" rel="noopener">지도</a><a href="${gi(x[5])}" target="_blank" rel="noopener">음식 사진</a>${x[6]?`<a href="https://tabelog.com/${x[6]}" target="_blank" rel="noopener">타베로그</a>`:""}</div></li>`}
-function grp(d,k){let L=items(d,k).filter(x=>flt==="a"||x[1]===flt).slice().sort((a,b)=>b[7]-a[7]||rank[a[3]]-rank[b[3]]);if(!L.length)return"";
- const o=open[d.id+k]||L.length<=6,n=L.length;if(!o)L=L.slice(0,5);
- return `<h3>${G[k][0]}<small>${n}곳</small></h3><ul class="r">${L.map(x=>row(x,d,k)).join("")}</ul>${o?"":`<button class="more" data-m="${d.id+k}">${n-5}곳 더 보기</button>`}`}
+function row(x,d,k){const id=ck(d)+"|"+x[0],on=!!S.pick[id],h=when(d,k,x),z=d.date&&shopShut(x[0],d);
+ return `<li><div>${x[7]?'<span class="tag p">추천</span>':""}<span class="tag">${src[x[3]]}</span>${z?`<span class="tag p">${z}</span>`:""}<br><b>${x[0]}</b> <span class="c">${x[2]}</span></div><button class="pick" data-p="${id}" aria-pressed="${on}" aria-label="${x[0]} 담기">${on?"담음":"담기"}</button><p>${x[4]}</p><p class="hw">${place(x,k)}${h?`<br><b>${h.t}</b> ${h.w}`:""}</p><div class="l"><a href="${gp(x)}" target="_blank" rel="noopener">지도</a><a href="${gi(x[5])}" target="_blank" rel="noopener">음식 사진</a>${x[6]?`<a href="https://tabelog.com/${x[6]}" target="_blank" rel="noopener">타베로그</a>`:""}</div></li>`}
+function grp(d,k){let L=items(d,k).filter(x=>flt==="a"||x[1]===flt).slice().sort((a,b)=>(d.date?!!shopShut(a[0],d)-!!shopShut(b[0],d):0)||b[7]-a[7]||rank[a[3]]-rank[b[3]]);if(!L.length)return"";
+ const o=open[ck(d)+k]||L.length<=6,n=L.length;if(!o)L=L.slice(0,5);
+ return `<h3>${G[k][0]}<small>${n}곳</small></h3><ul class="r">${L.map(x=>row(x,d,k)).join("")}</ul>${o?"":`<button class="more" data-m="${ck(d)+k}">${n-5}곳 더 보기</button>`}`}
 let gOpen=false;
 const guide=()=>{const g=GUIDE,dl=a=>`<dl>${a.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl>`;return `<details class="gd"${gOpen?" open":""}><summary><b>${g.head}</b><span>${g.sum}</span></summary>
  <ol>${g.steps.map(x=>`<li>${x}</li>`).join("")}</ol>
@@ -201,23 +230,46 @@ const guide=()=>{const g=GUIDE,dl=a=>`<dl>${a.map(x=>`<dt>${x[0]}</dt><dd>${x[1]
  <h4>시간이 안 맞으면</h4>${dl(g.when)}<h4>다른 방법</h4>${dl(g.alt)}
  <p class="gl">${g.link.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}</p><p class="gn">2026년 12월 27일에 확인한 1월 29일(금) 시간표예요. 전날 한 번 더 확인하세요.</p></details>`};
 addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("gd"))gOpen=e.target.open},true);
-function day(d){const n=pl(d),p=d.plans[n];
- return `<h2>${d.head}</h2><div class="ab">${d.plans.map((q,i)=>`<button data-ab="${i}" aria-pressed="${i===n}">${q.p?`<img src="${pic(q.p)}" alt="">`:""}<i>${"ABCD"[i]}${i===n?" 선택":""}</i><span><b>${q.t}</b><small>${q.s}</small></span></button>`).join("")}</div>
- <p class="why">${p.why}</p>${d.id==="d1"?guide():""}<ol class="st">${line(d)}</ol>
+let note="",ask="";
+const shuts=(id,d)=>[...planOf(id).stops.filter(s=>!S.off[id+"|"+s[1]]&&stopShut(s[1],d)).map(s=>s[1]),...S.my.filter(m=>m.d===id&&!m.off&&wx(m)&&wx(m)[12].includes(d.dow)).map(m=>esc(m.n))];
+const edited=id=>["pick","off","ex","t"].some(k=>Object.keys(S[k]).some(x=>S[k][x]&&x.startsWith(id+"|")))||S.my.some(m=>m.d===id&&!m.off);
+// 안을 날짜에 넣는다. 다른 날에 있던 안이면 두 날의 안을 서로 바꾼다.
+function put(id,day){const d=FREE.find(d=>d.id===day),a=S.plan[day],o=FREE.find(d=>d.id!==day&&S.plan[d.id]===id);if(!d||a===id)return;S.plan[day]=id;if(o)S.plan[o.id]=a;
+ const w=[d,o].filter(Boolean).map(d=>[d,shuts(S.plan[d.id],d)]).filter(x=>x[1].length).map(([d,l])=>`<br><b>${d.date}에는 못 가는 곳이 있어요:</b> ${l.join(", ")}`).join("");
+ note=`‘${esc(planOf(id).t)}’ 안을 ${d.date}에 넣었어요.${o?` ${o.date}에는 ‘${esc(planOf(a).t)}’ 안이 들어갔어요.`:""}${w}`}
+function same(d){const key=d=>raw(d).filter(s=>!S.off[sk(d,s)]&&!(d.base||[]).some(b=>b[1]===s[1])&&!/쉬기|점심|저녁|아침|체크|공항|출발|나리타/.test(s[1])).map(s=>s[1]),A=key(d);return DAYS.filter(e=>e!==d).flatMap(e=>key(e).filter(n=>A.includes(n)).map(n=>`${e.date}에도 ‘${n}’ 일정이 있어요.`))}
+const noteBox=()=>note?`<p class="bk" role="status">${note}</p>`:"";
+const thumb=p=>p.p?`<img src="${pic(p.p)}" alt="">`:"";
+function pickPlan(day){const d=FREE.find(d=>d.id===day);ask=day;
+ $("#dlg").innerHTML=`<div class="dh"><div><h2>${d.date} ${d.dow}에 넣을 안</h2><button id="px" aria-label="닫기">닫기</button></div><p class="c">고친 내용은 안과 함께 옮겨져요.</p></div><div class="pp">${[...PLANS.map(p=>p.id),...S.mine.map(m=>m.id)].map(id=>{const p=planOf(id),o=FREE.find(d=>S.plan[d.id]===id),w=shuts(id,d);return `<button data-pp="${id}" aria-pressed="${o===d}">${p.p?thumb(p):"<i></i>"}<span><b>${esc(p.t)}</b><small>${p.s}${edited(id)?", 내가 고친 안":""}</small>${o===d?"<em>지금 이 날에 있어요</em>":o?`<em>${o.date}에 있어요. 고르면 두 날의 안이 서로 바뀌어요</em>`:""}${w.length?`<em class="shut">${d.dow}요일에는 못 가요: ${w.join(", ")}</em>`:""}</span></button>`}).join("")}<button class="nb" data-nb="1">빈 안 만들어서 직접 채우기</button></div>`;
+ $("#dlg").showModal();$("#dlg").scrollTop=0}
+function top1(d){const p=cp(d);if(d.plans)return `<h2>${d.head}</h2><div class="ab">${d.plans.map((q,i)=>`<button data-ab="${i}" aria-pressed="${q===p}">${thumb(q)}<i>${"AB"[i]}${q===p?" 선택":""}</i><span><b>${q.t}</b><small>${q.s}</small></span></button>`).join("")}</div>`;
+ return `${p.p?`<div class="now">${thumb(p)}<h2>${esc(p.t)}</h2></div>`:`<h2>${esc(p.t)}</h2>`}
+ <div class="mvd"><p id="mvl">이 안을 하는 날</p><div role="group" aria-labelledby="mvl">${FREE.map(e=>`<button data-mv="${e.id}" aria-pressed="${e===d}">${e.date} ${e.dow}</button>`).join("")}</div><button class="more" data-ch="${d.id}">${d.date}에 다른 안 넣기</button></div>
+ ${p.own?`<label class="nm">안 이름<input id="un" maxlength="30" autocomplete="off" value="${esc(p.t)}"></label>`:""}`}
+function day(d){const p=cp(d),dup=same(d);
+ return `${noteBox()}${top1(d)}
+ ${p.why?`<p class="why">${fx(p.why,d)}</p>`:""}${dup.length?`<div class="bk">${dup.join("<br>")} 한쪽을 빼도 좋아요.</div>`:""}${d.id==="d1"?guide():""}${p.own&&!seq(d,1).length?'<p class="why">아직 비어 있어요. 아래 버튼을 눌러 가고 싶은 곳을 넣어 보세요.</p>':""}<ol class="st">${line(d)}</ol>
  ${after(d)}${home(d)}${bookBox(d)}${p.note?`<div class="bk">${p.note}</div>`:""}
- ${p.g.length?`<section class="food"><h2>이 동네에서 고르기</h2><p>추천을 먼저, 그다음 타베로그 백명점과 인스타 순서예요.</p><div class="f">${[["a","전체"],["m","식사"],["c","카페·디저트"],["b","술"]].map(([v,t])=>`<button data-f="${v}" aria-pressed="${flt===v}">${t}</button>`).join("")}</div>${p.g.map(k=>grp(d,k)).join("")||"<p>이 분류에는 담아 둔 곳이 없어요.</p>"}</section>`:""}${adder(d)}`}
+ ${p.g.length?`<section class="food"><h2>이 동네에서 고르기</h2><p>추천을 먼저, 그다음 타베로그 백명점과 인스타 순서예요.${p.ok&&!p.ok.includes(d.dow)?` 가게 영업시간은 ${p.ok[0]}요일 기준으로 확인했어요. ${d.dow}요일에는 다를 수 있으니 가기 전에 지도에서 확인하세요.`:""}</p><div class="f">${[["a","전체"],["m","식사"],["c","카페·디저트"],["b","술"]].map(([v,t])=>`<button data-f="${v}" aria-pressed="${flt===v}">${t}</button>`).join("")}</div>${p.g.map(k=>grp(d,k)).join("")||"<p>이 분류에는 담아 둔 곳이 없어요.</p>"}</section>`:""}${adder(d)}${p.own?`<button class="more del" data-dl="${p.id}">이 안 지우기</button>`:""}`}
 const rain=()=>G.bay[1].filter(x=>S.pick["rain|"+x[0]]);
-function mine(){return `<h2>내 일정</h2><p class="why">고른 일정과 담은 가게, 추가한 곳을 시간 순서로 모았어요. 필요 없는 일정은 빼고 시간도 바꿀 수 있어요. 이 휴대폰에만 저장돼요.</p><h3 style="margin-top:22px">추천 조합</h3><p class="none">누르면 닷새 일정이 한 번에 바뀌어요. 바꾼 뒤에도 날짜마다 다시 고를 수 있어요.</p><div class="cb">${COMBO.map((c,i)=>`<button data-cb="${i}" aria-pressed="${DAYS.every((d,j)=>pl(d)===c[2][j])}"><b>${c[0]}</b><i>${DAYS.map((d,j)=>d.date+" "+"ABCD"[c[2][j]]).join(", ")}</i><small>${c[1]}</small></button>`).join("")}</div>${DAYS.map(d=>{const p=d.plans[pl(d)],L=picked(d);return `<div class="my"><h3>${d.date} ${d.dow}, ${p.t}</h3>${p.g.length&&!L.length?`<p class="none">담은 가게가 없어요. ${d.date} 탭에서 담으면 여기 일정 사이에 들어가요.</p>`:""}${d.id==="d1"?guide():""}<ol class="st">${line(d,1)}</ol>${after(d)}${bookBox(d)}</div>`}).join("")}<button class="cp" id="cp">내 일정 복사하기</button>${window.SITE?`<button class="more sh1" id="cs">이 일정이 담긴 링크 복사하기</button><p class="none">링크를 받은 사람은 같은 일정을 열어 볼 수 있어요. 나중에 바꾼 내용은 링크를 다시 보내야 해요.</p>`:window.MOVED?`<a class="mvl" href="${SHARE}#s=${pack()}" target="_blank" rel="noopener">고른 일정 그대로 새 주소에서 열기</a>`:""}
+function mine(){return `${noteBox()}<h2>내 일정</h2><p class="why">고른 일정과 담은 가게, 추가한 곳을 시간 순서로 모았어요. 필요 없는 일정은 빼고 시간도 바꿀 수 있어요. 이 휴대폰에만 저장돼요.</p><h3 style="margin-top:22px">날짜에 안 넣기</h3><div class="sw">${FREE.map(d=>`<button data-ch="${d.id}"><b>${d.date} ${d.dow}</b><span>${esc(cp(d).t)}</span><i>바꾸기</i></button>`).join("")}</div><h3 style="margin-top:22px">추천 조합</h3><p class="none">누르면 닷새 일정이 한 번에 바뀌어요. 고친 내용은 그대로 남아요.</p><div class="cb">${COMBO.map((c,i)=>`<button data-cb="${i}" aria-pressed="${DAYS.every((d,j)=>S.plan[d.id]===c[2][j])}"><b>${c[0]}</b><i>${FREE.map(d=>d.date+" "+planOf(c[2][DAYS.indexOf(d)]).t).join("<br>")}</i><small>${c[1]}</small></button>`).join("")}</div>${DAYS.map(d=>{const p=cp(d),L=picked(d);return `<div class="my"><h3>${d.date} ${d.dow}, ${esc(p.t)}</h3>${p.g.length&&!L.length?`<p class="none">담은 가게가 없어요. ${d.date} 탭에서 담으면 여기 일정 사이에 들어가요.</p>`:""}${d.id==="d1"?guide():""}<ol class="st">${line(d,1)}</ol>${after(d)}${bookBox(d)}</div>`}).join("")}<button class="cp" id="cp">내 일정 복사하기</button>${window.SITE?`<button class="more sh1" id="cs">이 일정이 담긴 링크 복사하기</button><p class="none">링크를 받은 사람은 같은 일정을 열어 볼 수 있어요. 나중에 바꾼 내용은 링크를 다시 보내야 해요.</p>`:window.MOVED?`<a class="mvl" href="${SHARE}#s=${pack()}" target="_blank" rel="noopener">고른 일정 그대로 새 주소에서 열기</a>`:""}
  <section class="rain food"><h2>비가 오면</h2><img src="${pic("teamlab")}" alt="팀랩 플래닛 건물"><p style="color:inherit"><b>팀랩 플래닛</b>은 맨발로 물과 빛 속을 걷는 실내 전시예요. 여행 기간에는 휴관일이 없고 8:00~22:00, 3,800엔부터예요. 온라인 날짜 지정 예매만 되니 전날 일기예보를 보고 정하세요. 숙소에서 도요스 쪽으로 약 30분 걸려요.</p>${grp({id:"rain"},"bay")}</section>`}
-function text(){return "도쿄 여행 내 일정\n\n"+DAYS.map(d=>{const p=d.plans[pl(d)];return `[${d.date} ${d.dow}] ${p.t}\n`+seq(d).map(({k,v})=>k==="s"?`${v[0]} ${v[1]}`:k==="p"?`${v.h.t} ★ ${v.x[0]} (${v.x[2]}) - ${place(v.x,v.k)}\n   ${gp(v.x)}`:k==="x"?`${S.t[ck(d)+"|"+v[0]]||v[1]} ★ ${v[0]}\n   ${gx(v)}`:`${v.t} ★ ${v.n}${v.m?` (${v.m})`:""}`).join("\n")+(books(d).length?`\n예약: ${books(d).join(" / ")}`:"")}).join("\n\n")+(rain().length?"\n\n비 오는 날: "+rain().map(x=>x[0]).join(", "):"")}
-function draw(){const c=cur();$("#tabs").innerHTML=[...DAYS.map(d=>[d.id,d.date,d.dow+" "+"ABCD"[pl(d)]]),["my","내 일정",(DAYS.reduce((n,d)=>n+picked(d).length+extras(d).length+customs(d).length,0)+rain().length)+"곳"]].map(([i,a,b])=>`<button role="tab" data-t="${i}" aria-selected="${i===c}">${a}<small>${b}</small></button>`).join("");
+function text(){return "도쿄 여행 내 일정\n\n"+DAYS.map(d=>{const p=cp(d);return `[${d.date} ${d.dow}] ${p.t}\n`+seq(d).map(({k,v})=>k==="s"?`${v[0]} ${v[1]}`:k==="p"?`${v.h.t} ★ ${v.x[0]} (${v.x[2]}) - ${place(v.x,v.k)}\n   ${gp(v.x)}`:k==="x"?`${S.t[ck(d)+"|"+v[0]]||v[1]} ★ ${v[0]}\n   ${gx(v)}`:`${v.t} ★ ${v.n}${v.m?` (${v.m})`:""}`).join("\n")+(books(d).length?`\n예약: ${books(d).join(" / ")}`:"")}).join("\n\n")+(rain().length?"\n\n비 오는 날: "+rain().map(x=>x[0]).join(", "):"")}
+function draw(){const c=cur();$("#tabs").innerHTML=[...DAYS.map(d=>[d.id,d.date,d.dow]),["my","내 일정",(DAYS.reduce((n,d)=>n+picked(d).length+extras(d).length+customs(d).length,0)+rain().length)+"곳"]].map(([i,a,b])=>`<button role="tab" data-t="${i}" aria-selected="${i===c}">${a}<small>${b}</small></button>`).join("");
  $("#m").innerHTML=c==="my"?mine():day(DAYS.find(d=>d.id===c))}
 const keep=b=>{const s=b.closest(".add")?".add":b.closest(".my")?".my":null,y=scrollY,h=s===".add"?$("#add").getBoundingClientRect().top:0;save();draw();if(s===".add")scrollBy(0,$("#add").getBoundingClientRect().top-h);else scrollTo(0,y)};
 document.addEventListener("input",e=>{if(e.target.closest("#ft"))draft.t=tval($("#ft"));const k={fn:"n",fq:"q",fm:"m"}[e.target.id];if(k)draft[k]=e.target.value;if(e.target.id==="pq"){pk.q=e.target.value;pk.n=30;list()}if(e.target.id==="pr"){pk.reg=e.target.value;pk.n=30;list()}});
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const D=b.dataset,c=cur();
+document.addEventListener("input",e=>{if(e.target.id==="un"){const m=S.mine.find(m=>m.id===S.plan[cur()]);if(m){m.t=e.target.value.trim()||"내가 만든 안";save();document.querySelector("main h2").textContent=m.t}}});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const D=b.dataset,c=cur();if(b.closest("main,nav"))note="";
  if(D.t){location.hash=D.t;return}
- if(D.cb!==undefined){DAYS.forEach((d,j)=>S.plan[d.id]=COMBO[+D.cb][2][j]);save();draw()}
- else if(D.ab!==undefined){S.plan[c]=+D.ab;save();draw()}
+ if(D.cb!==undefined){DAYS.forEach((d,j)=>S.plan[d.id]=COMBO[+D.cb][2][j]);tidy(S);save();draw()}
+ else if(D.ab!==undefined){S.plan[c]=DAYS.find(d=>d.id===c).plans[+D.ab].id;save();draw()}
+ else if(D.mv){if(D.mv===c)return;put(S.plan[c],D.mv);save();location.hash=D.mv}
+ else if(D.ch)pickPlan(D.ch);
+ else if(D.pp){put(D.pp,ask);save();$("#dlg").close();draw();scrollTo(0,Math.min(scrollY,$("nav").offsetTop))}
+ else if(D.nb){let n=1;while(S.mine.some(m=>m.t==="내가 만든 안 "+n))n++;const id="u"+Date.now();S.mine.push({id,t:"내가 만든 안 "+n});put(id,ask);save();$("#dlg").close();location.hash=ask;draw();scrollTo(0,Math.min(scrollY,$("nav").offsetTop))}
+ else if(D.dl){if(!confirm("이 안과 안에 넣은 장소를 지울까요? 되돌릴 수 없어요."))return;const id=D.dl;S.mine=S.mine.filter(m=>m.id!==id);S.my=S.my.filter(m=>m.d!==id);for(const k of["pick","off","ex","fill","t"])for(const x in S[k])if(x.startsWith(id+"|"))delete S[k][x];tidy(S);save();draw();scrollTo(0,0)}
  else if(D.p){const inF=!!b.closest(".food"),y=b.getBoundingClientRect().top;S.pick[D.p]=!S.pick[D.p];save();draw();if(inF){const n=[...document.querySelectorAll(".food [data-p]")].find(e=>e.dataset.p===D.p);if(n){scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true})}}}
  else if(D.pk){openPick(D.pk,D.at)}
  else if(D.w){choose(D.w)}
@@ -230,8 +282,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  else if(D.c){const m=S.my.find(m=>m.id===D.c);if(m){m.off=!m.off;keep(b)}}
  else if(D.tb){const w=document.createElement("span");w.className="te";w.innerHTML=tsel("te",D.v)+`<button class="out">저장</button>`;w.lastChild.dataset.ts=D.tb;const o=$(".te");if(o)o.replaceWith(o.back);w.back=b;b.replaceWith(w);w.querySelector("select").focus({preventScroll:true})}
  else if(D.ts){const t=tval(b.previousSibling);if(t){if(D.ts.startsWith("my|")){const m=S.my.find(m=>"my|"+m.id===D.ts);if(m)m.t=t}else S.t[D.ts]=t}keep(b)}
- else if(D.rs){const id=D.rs,d=DAYS.find(d=>d.id===id),c=ck(d);for(const o of[S.off,S.ex,S.fill])for(const k in o)if(k.startsWith(c+"|"))delete o[k];for(const k in S.t)if(k.startsWith(c+"|")||k.startsWith(id+"|"))delete S.t[k];S.my.forEach(m=>{if(m.d===id)m.off=true});keep(b)}
- else if(b.id==="fa"){const n=$("#fn").value.trim();if(!n){$("#fs").textContent="장소 이름을 적어 주세요.";$("#fn").focus();return}const t=tval($("#ft"));S.my.push({id:"c"+Date.now(),d:c,t,n,q:$("#fq").value.trim(),m:$("#fm").value.trim()});draft={};msg=`${n}, ${t} 일정에 넣었어요.`;keep(b);msg=""}
+ else if(D.rs){const id=D.rs,d=DAYS.find(d=>d.id===id),c=ck(d);for(const o of[S.off,S.ex,S.fill])for(const k in o)if(k.startsWith(c+"|"))delete o[k];for(const k in S.t)if(k.startsWith(c+"|"))delete S.t[k];S.my.forEach(m=>{if(m.d===c)m.off=true});keep(b)}
+ else if(b.id==="fa"){const n=$("#fn").value.trim();if(!n){$("#fs").textContent="장소 이름을 적어 주세요.";$("#fn").focus();return}const t=tval($("#ft"));S.my.push({id:"c"+Date.now(),d:S.plan[c],t,n,q:$("#fq").value.trim(),m:$("#fm").value.trim()});draft={};msg=`${n}, ${t} 일정에 넣었어요.`;keep(b);msg=""}
  else if(D.f){flt=D.f;draw()}
  else if(D.m){open[D.m]=1;draw()}
  else if(b.id==="cs"){navigator.clipboard.writeText(SHARE+"#s="+pack()).then(()=>b.textContent="링크를 복사했어요",()=>b.textContent="복사가 안 돼요. 브라우저에서 다시 열어 주세요")}
@@ -242,7 +294,7 @@ addEventListener("hashchange",()=>{draw();const y=$("nav").offsetTop;scrollTo(0,
 $("#cr").innerHTML=CR.map(c=>`<li>${c[0]}: <a href="${esc(c[2])}" target="_blank" rel="noopener">${c[1]}</a></li>`).join("");
 let inc=null;
 function take(){const h=location.hash;if(!h.startsWith("#s="))return;const n=unpack(h.slice(3));if(!n)return;
- const has=["pick","off","ex","t"].some(k=>Object.values(S[k]||{}).some(Boolean))||S.my.length||Object.values(S.plan).some(Boolean);
+ const has=["pick","off","ex","t"].some(k=>Object.values(S[k]||{}).some(Boolean))||S.my.length||S.mine.length||DAYS.some(d=>S.plan[d.id]!==DEF[d.id]);
  if(has){inc=n;$("#inc").hidden=false;scrollTo(0,0)}else{S=n;save();history.replaceState(null,"","#my")}}
 addEventListener("hashchange",()=>{if(location.hash.startsWith("#s=")){take();draw()}});
 take();
