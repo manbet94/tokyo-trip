@@ -41,7 +41,7 @@ dialog{border:0;padding:0;width:100vw;max-width:760px;height:100dvh;max-height:1
 <footer><div class="w"><h2>알아두세요</h2><p>이동 시간은 대략이에요. 임시 휴무가 있을 수 있으니 가기 전날 지도에서 영업시간을 다시 확인하세요.</p><p>장소 사진은 위키미디어 공용의 자유 이용 사진이고, 화면에 맞게 크기를 줄이고 잘라서 보여요.</p><details><summary>사진 출처</summary><ul id="cr"></ul></details></div></footer>
 <script>window.SITE=1;const v=Math.floor(Date.now()/6e5);for(const f of ["data.js","../places.js","web.js"])document.write('<script src="'+f+'?t='+v+'"><\/script>')</script>
 <script>{
-const $=q=>document.querySelector(q),K="tokyo2027-3",LINK="https://manbet94.github.io/tokyo-trip/plan/";
+const $=q=>document.querySelector(q),K="tokyo2027-4",LINK="https://manbet94.github.io/tokyo-trip/plan/";
 const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const gm=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
 const dir=(a,b)=>"https://www.google.com/maps/dir/?api=1&travelmode=transit&origin="+encodeURIComponent(a)+"&destination="+encodeURIComponent(b);
@@ -94,8 +94,8 @@ function list(){const d=day(cur()),used=new Set(DAYS.flatMap(e=>S[e.id]).flatMap
 // 새 장소는 그날 가장 가까운 장소 바로 뒤에 넣는다
 function put(k){const id=cur(),i=info(k);let at=S[id].length,m=1e9;if(i.ll)S[id].forEach((e,n)=>{const l=info(e).ll;if(l){const x=Math.hypot((l[0]-i.ll[0])*111,(l[1]-i.ll[1])*90.5);if(x<m){m=x;at=n+1}}});
  $("#dlg").close();act(`${i.n.replace(/^(점심|저녁), /,"")}, ${at+1}번째에 넣었어요`,()=>S[id].splice(at,0,k));const li=$("#m ol").children[at];if(li&&li.scrollIntoView)li.scrollIntoView({block:"center"})}
-const pack=()=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({r:1,...S})))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-function take(){const h=location.hash;if(!h.startsWith("#s="))return;let o=null;try{o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.slice(3).replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));o=o.r===1?clean(o):null}catch(e){}
+const pack=()=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({r:2,...S})))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+function take(){const h=location.hash;if(!h.startsWith("#s="))return;let o=null;try{o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.slice(3).replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));o=o.r===2?clean(o):null}catch(e){}
  history.replaceState(null,"","#all");if(!o||JSON.stringify(o)===JSON.stringify(S))return;if(changed()){inc=o;$("#inc").hidden=false}else{S=o;save()}}
 document.addEventListener("input",e=>{if(e.target.id==="dq"){q=e.target.value;max=20;list()}});
 document.addEventListener("change",e=>{const n=e.target.dataset.mv;if(n===undefined||!e.target.value)return;const c=cur(),to=e.target.value,k=S[c][n];act(`${day(to).date}로 옮겼어요`,()=>{S[c].splice(n,1);S[to].push(k)})});
