@@ -41,7 +41,7 @@ dialog{border:0;padding:0;width:100vw;max-width:760px;height:100dvh;max-height:1
 <footer><div class="w"><h2>알아두세요</h2><p>이동 시간은 대략이에요. 임시 휴무가 있을 수 있으니 가기 전날 지도에서 영업시간을 다시 확인하세요.</p><p>장소 사진은 위키미디어 공용의 자유 이용 사진이고, 화면에 맞게 크기를 줄이고 잘라서 보여요.</p><details><summary>사진 출처</summary><ul id="cr"></ul></details></div></footer>
 <script>window.SITE=1;const v=Math.floor(Date.now()/6e5);for(const f of ["data.js","eat.js","../places.js","web.js"])document.write('<script src="'+f+'?t='+v+'"><\/script>')</script>
 <script>{
-const $=q=>document.querySelector(q),K="tokyo2027-5",LINK="https://manbet94.github.io/tokyo-trip/plan/";
+const $=q=>document.querySelector(q),K="tokyo2027-6",LINK="https://manbet94.github.io/tokyo-trip/plan/";
 const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const gm=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
 const dir=(a,b)=>"https://www.google.com/maps/dir/?api=1&travelmode=transit&origin="+encodeURIComponent(a)+"&destination="+encodeURIComponent(b);
@@ -58,9 +58,10 @@ const bare=n=>n.replace(/^(점심|저녁|카페), |에서 쉬기$/g,"");
 const fresh=()=>({...Object.fromEntries(DAYS.map(d=>[d.id,d.stops.map(s=>"r:"+s.id)])),pick:{}});
 const valid=k=>typeof k==="string"&&(k.startsWith("r:")?!!STOP[k.slice(2)]:k.startsWith("f:")?Object.hasOwn(EAT,k.slice(2)):k.startsWith("w:")?W.some(x=>x[0]===k.slice(2)):/^n:./.test(k)&&k.length<64);
 function clean(o){const n={},seen=new Set;for(const d of DAYS){if(!o||!Array.isArray(o[d.id]))return null;n[d.id]=o[d.id].filter(k=>valid(k)&&!seen.has(k)&&seen.add(k))}n.pick={};for(const i in STOP){const s=STOP[i],v=o.pick&&o.pick[i];if(s.op&&v!==s.op[0]&&s.op.includes(v))n.pick[i]=v}return n}
-// 일요일과 월요일을 바꾸기 전에 저장한 동선: 두 날은 새 동선으로 바꾸고, 직접 넣은 장소는 새 날짜로 따라간다
-function old4(o){if(!o||!Array.isArray(o.d3)||!Array.isArray(o.d4))return null;const b=fresh(),own=a=>a.filter(k=>typeof k==="string"&&!k.startsWith("r:"));return clean({...o,d3:[...b.d3,...own(o.d4)],d4:[...b.d4,...own(o.d3)]})}
-let S;try{S=clean(JSON.parse(localStorage.getItem(K)))||old4(JSON.parse(localStorage.getItem("tokyo2027-4")))}catch(e){}S=S||fresh();
+// 추천 동선이 바뀌기 전에 저장한 것: 바뀐 날은 새 동선으로 바꾸고, 직접 넣은 장소와 고른 식당은 남긴다. old4 때는 일요일과 월요일이 반대였다
+const redo=(o,m)=>{if(!o||Object.values(m).some(d=>!Array.isArray(o[d])))return null;const b=fresh(),n={...o};for(const d in m)n[d]=[...b[d],...o[m[d]].filter(k=>typeof k==="string"&&!k.startsWith("r:"))];return clean(n)};
+const old4=o=>redo(o,{d1:"d1",d3:"d4",d4:"d3"}),old5=o=>redo(o,{d1:"d1"});
+let S;try{const get=k=>JSON.parse(localStorage.getItem(k));S=clean(get(K))||old5(get("tokyo2027-5"))||old4(get("tokyo2027-4"))}catch(e){}S=S||fresh();
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const changed=()=>JSON.stringify(S)!==JSON.stringify(fresh());
 let edit=false,inc=null;
@@ -119,8 +120,8 @@ function list(){const d=day(cur()),used=new Set(DAYS.flatMap(e=>S[e.id]).flatMap
 // 새 장소는 그날 가장 가까운 장소 바로 뒤에 넣는다
 function put(k,to){const id=cur(),i=info(k);let at=to||S[id].length,m=1e9;if(i.ll&&!to)S[id].forEach((e,n)=>{const l=info(e).ll;if(l){const x=km(l,i.ll);if(x<m){m=x;at=n+1}}});
  $("#dlg").close();act(`${bare(i.n)}, ${at+1}번째에 넣었어요`,()=>S[id].splice(at,0,k));const li=$("#m ol").children[at];if(li&&li.scrollIntoView)li.scrollIntoView({block:"center"})}
-const pack=()=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({r:3,...S})))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-function take(){const h=location.hash;if(!h.startsWith("#s="))return;let o=null;try{o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.slice(3).replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));o=o.r===3?clean(o):o.r===2?old4(o):null}catch(e){}
+const pack=()=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({r:4,...S})))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+function take(){const h=location.hash;if(!h.startsWith("#s="))return;let o=null;try{o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.slice(3).replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));o=o.r===4?clean(o):o.r===3?old5(o):o.r===2?old4(o):null}catch(e){}
  history.replaceState(null,"","#all");if(!o||JSON.stringify(o)===JSON.stringify(S))return;if(changed()){inc=o;$("#inc").hidden=false}else{S=o;save()}}
 document.addEventListener("input",e=>{if(e.target.id==="dq"){q=e.target.value;max=20;list()}});
 document.addEventListener("change",e=>{const pk=e.target.dataset.pk;if(pk){const v=e.target.value;act(`${v} 골랐어요`,()=>S=clean({...S,pick:{...S.pick,[pk]:v}}));const r=document.querySelector(`[data-pk="${pk}"]:checked`);if(r)r.focus({preventScroll:true});return}
